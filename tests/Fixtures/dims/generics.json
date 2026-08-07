@@ -1,0 +1,132 @@
+[
+ {
+  "id": 1,
+  "generic_name": "Furosemide",
+  "pregnancy_id": "1",
+  "therapeutic_ids": [
+   102,
+   103
+  ],
+  "indication_ids": [
+   900,
+   901
+  ],
+  "clinical": {
+   "indication": "Oedema, Hypertension.",
+   "contra_indication": "Anuria.",
+   "mode_of_action": "Loop diuretic.",
+   "interaction": "Aminoglycosides.",
+   "precaution": "Monitor electrolytes.",
+   "administration": "Take in the morning.",
+   "side_effect": "Hypokalaemia.",
+   "dose": {
+    "general": "20-80 mg daily",
+    "adult": "40 mg od",
+    "child": "1 mg/kg",
+    "renal": "Avoid in anuria"
+   }
+  }
+ },
+ {
+  "id": 2,
+  "generic_name": "Orphanol",
+  "pregnancy_id": "99",
+  "therapeutic_ids": [],
+  "indication_ids": [],
+  "clinical": {
+   "indication": "",
+   "contra_indication": "",
+   "mode_of_action": "Unknown.",
+   "interaction": "",
+   "precaution": "",
+   "administration": "",
+   "side_effect": "",
+   "dose": {
+    "general": "",
+    "adult": "",
+    "child": "",
+    "renal": ""
+   }
+  }
+ },
+ {
+  "id": 3,
+  "generic_name": "Magnesium Trisilicate",
+  "pregnancy_id": "0",
+  "therapeutic_ids": [
+   100
+  ],
+  "indication_ids": [
+   902,
+   903,
+   904
+  ],
+  "clinical": {
+   "indication": "Heartburn.",
+   "contra_indication": "",
+   "mode_of_action": "",
+   "interaction": "",
+   "precaution": "",
+   "administration": "",
+   "side_effect": "",
+   "dose": {
+    "general": "10 ml prn",
+    "adult": "",
+    "child": "",
+    "renal": ""
+   }
+  }
+ },
+ {
+  "id": 4,
+  "generic_name": "Pyritinol",
+  "pregnancy_id": "2",
+  "therapeutic_ids": [
+   103
+  ],
+  "indication_ids": [
+   900
+  ],
+  "clinical": {
+   "indication": "",
+   "contra_indication": "",
+   "mode_of_action": "Improves cerebral function.",
+   "interaction": "Gold, levamisole.",
+   "precaution": "",
+   "administration": "",
+   "side_effect": "",
+   "dose": {
+    "general": "",
+    "adult": "",
+    "child": "",
+    "renal": ""
+   }
+  }
+ },
+ {
+  "id": 5,
+  "generic_name": "Pyritinol",
+  "pregnancy_id": "2",
+  "therapeutic_ids": [
+   102
+  ],
+  "indication_ids": [
+   901
+  ],
+  "clinical": {
+   "indication": "",
+   "contra_indication": "Hypersensitivity.",
+   "mode_of_action": "Improves cerebral function.",
+   "interaction": "",
+   "precaution": "",
+   "administration": "",
+   "side_effect": "",
+   "dose": {
+    "general": "",
+    "adult": "",
+    "child": "",
+    "renal": ""
+   }
+  }
+ }
+]

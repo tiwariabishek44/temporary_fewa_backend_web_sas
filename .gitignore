@@ -1,0 +1,34 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.env.testdb
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/tenant*
+/storage/app.backup-*
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+# Local git worktrees (isolated feature workspaces)
+.worktrees/
+composer.phar
+
+# NCDA wholesale-pharmacy import source data (PII / large binary) — not versioned
+/docs/ncda-docs/
+.superpowers/

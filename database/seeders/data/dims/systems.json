@@ -1,0 +1,562 @@
+[
+    {
+        "id": 8,
+        "name": "Allergy & Immune System",
+        "subsystems": [
+            {
+                "id": 137,
+                "name": "Drugs used in Allergic disorders"
+            },
+            {
+                "id": 138,
+                "name": "Vaccines, Anti-sera & immunological drugs"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "name": "Anesthetics & Neuromuscular blocking drugs",
+        "subsystems": [
+            {
+                "id": 66,
+                "name": "Drugs for anesthesia recovery"
+            },
+            {
+                "id": 63,
+                "name": "Drugs for general anesthesia"
+            },
+            {
+                "id": 65,
+                "name": "Drugs for post-operative pain"
+            },
+            {
+                "id": 67,
+                "name": "Local anesthetics & Regional anesthetics"
+            },
+            {
+                "id": 64,
+                "name": "Neuromuscular blocking drugs (muscle relaxants)"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Antimicrobial drugs",
+        "subsystems": [
+            {
+                "id": 47,
+                "name": "Drugs for bacterial infections(Anti-bacterial)"
+            },
+            {
+                "id": 49,
+                "name": "Drugs for fungal infections(Anti-fungal)"
+            },
+            {
+                "id": 51,
+                "name": "Drugs for helminthiasis(Anti-helminthic)"
+            },
+            {
+                "id": 50,
+                "name": "Drugs for protozoal infections(Anti-protozoal)"
+            },
+            {
+                "id": 48,
+                "name": "Drugs for viral infections(Anti-viral)"
+            }
+        ]
+    },
+    {
+        "id": 17,
+        "name": "Carcinochemotherapeutic & Cytotoxic immunosuppressants"
+    },
+    {
+        "id": 2,
+        "name": "Cardiovascular system drugs",
+        "subsystems": [
+            {
+                "id": 31,
+                "name": "Anti-coagulants",
+                "subsystems": [
+                    {
+                        "id": 123,
+                        "name": "Fibrinolytics (Thrombolytics)"
+                    },
+                    {
+                        "id": 122,
+                        "name": "Hematopoietic drug"
+                    }
+                ]
+            },
+            {
+                "id": 32,
+                "name": "Antiplatelet & anti-fibrinolytic/haemostatic drugs",
+                "subsystems": [
+                    {
+                        "id": 124,
+                        "name": "Antihaemophilic factor"
+                    },
+                    {
+                        "id": 125,
+                        "name": "Haemostatic drugs"
+                    }
+                ]
+            },
+            {
+                "id": 29,
+                "name": "Drugs for angina & ischaemic heart diseases(Anti-ischaemic)",
+                "subsystems": [
+                    {
+                        "id": 121,
+                        "name": "Combined preparations of Anti-anginal & lipid lowering drugs"
+                    }
+                ]
+            },
+            {
+                "id": 28,
+                "name": "Drugs for arrhythmias(Anti-arrhythmic)"
+            },
+            {
+                "id": 27,
+                "name": "Drugs for congestive heart failure (CHF)"
+            },
+            {
+                "id": 26,
+                "name": "Drugs for hypertension(Anti-hypertensive)",
+                "subsystems": [
+                    {
+                        "id": 118,
+                        "name": "Direct Renin Inhibitors"
+                    },
+                    {
+                        "id": 119,
+                        "name": "Edothelin receptor antagonist/other anti-hypertensive"
+                    },
+                    {
+                        "id": 120,
+                        "name": "Thiazide & related diuretics"
+                    }
+                ]
+            },
+            {
+                "id": 33,
+                "name": "Drugs for lipid regulation"
+            },
+            {
+                "id": 30,
+                "name": "Drugs for peripheral and cerebral vasodilatation & neurosensory oxygenator"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Central nervous system drugs",
+        "subsystems": [
+            {
+                "id": 44,
+                "name": "Analgesics & Anti-pyretic"
+            },
+            {
+                "id": 45,
+                "name": "Drugs for Acute Migraine Attack"
+            },
+            {
+                "id": 37,
+                "name": "Drugs for Sedation & Hypnosis"
+            },
+            {
+                "id": 39,
+                "name": "Drugs for depression & anxiety"
+            },
+            {
+                "id": 40,
+                "name": "Drugs for epilepsy/convulsion"
+            },
+            {
+                "id": 42,
+                "name": "Drugs for nausea vomiting & vertigo"
+            },
+            {
+                "id": 41,
+                "name": "Drugs for neurodegenerative diseases"
+            },
+            {
+                "id": 43,
+                "name": "Drugs for other CNS diseases",
+                "subsystems": [
+                    {
+                        "id": 105,
+                        "name": "Antidote preparations"
+                    }
+                ]
+            },
+            {
+                "id": 38,
+                "name": "Drugs for psychosis(Anti-psychotic)"
+            },
+            {
+                "id": 46,
+                "name": "Prophylactics of Migraine"
+            }
+        ]
+    },
+    {
+        "id": 133,
+        "name": "Cerebrovascular System Drugs",
+        "subsystems": [
+            {
+                "id": 139,
+                "name": "Drugs for Hemorrhagic Stroke"
+            },
+            {
+                "id": 136,
+                "name": "Drugs for Ischemic Stroke"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "name": "Drugs acting on Skin",
+        "subsystems": [
+            {
+                "id": 140,
+                "name": "Analgesics drugs (Topical)"
+            },
+            {
+                "id": 71,
+                "name": "Anti-eczema & Anti-psoriasis preparations"
+            },
+            {
+                "id": 79,
+                "name": "Anti-septics & Skin disinfectants"
+            },
+            {
+                "id": 126,
+                "name": "Dressing products"
+            },
+            {
+                "id": 73,
+                "name": "Drugs for Acne & Rosacea"
+            },
+            {
+                "id": 141,
+                "name": "Drugs for Dry Skin"
+            },
+            {
+                "id": 74,
+                "name": "Drugs for Ichthyosis & Scaly skin"
+            },
+            {
+                "id": 76,
+                "name": "Drugs for Vitiligo"
+            },
+            {
+                "id": 75,
+                "name": "Drugs for hyperpigmentation"
+            },
+            {
+                "id": 72,
+                "name": "Preparations for Warts & Calluses"
+            },
+            {
+                "id": 77,
+                "name": "Protection of skin from solar radiation"
+            },
+            {
+                "id": 78,
+                "name": "Shampoos & Other scalp preparations / anti-dandruff preparations"
+            },
+            {
+                "id": 69,
+                "name": "Topical Anti-infective Drugs"
+            },
+            {
+                "id": 68,
+                "name": "Topical Antihistamines Anti-pruritic & Local anesthetics"
+            },
+            {
+                "id": 70,
+                "name": "Topical corticosteroids & combined preparations"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "name": "Drugs for Anemia & other blood disorders",
+        "subsystems": [
+            {
+                "id": 86,
+                "name": "Drugs for Iron Deficiency Anemia"
+            },
+            {
+                "id": 88,
+                "name": "Drugs for Other Anemia"
+            },
+            {
+                "id": 87,
+                "name": "Drugs for macrocytic Anemia"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "name": "Drugs for Bone Formation & Bone Disorders",
+        "subsystems": [
+            {
+                "id": 89,
+                "name": "Drugs used in bone formation"
+            },
+            {
+                "id": 90,
+                "name": "Drugs used in cartilage formation"
+            },
+            {
+                "id": 91,
+                "name": "Drugs used in inflammatory diseases of bones & joints"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "name": "Drugs for Vitamin Mineral & Nutritional deficiency disorders",
+        "subsystems": [
+            {
+                "id": 81,
+                "name": "Combined vitamin preparations"
+            },
+            {
+                "id": 82,
+                "name": "Mineral preparations"
+            },
+            {
+                "id": 83,
+                "name": "Multi-vitamin & Multi-mineral combined preparations"
+            },
+            {
+                "id": 84,
+                "name": "Nutritional & Energy supplement preparations"
+            },
+            {
+                "id": 80,
+                "name": "Specific Vitamin Preparations"
+            },
+            {
+                "id": 85,
+                "name": "Water & electrolytes replacement & plasma substitutes"
+            }
+        ]
+    },
+    {
+        "id": 16,
+        "name": "E.N.T preparations",
+        "subsystems": [
+            {
+                "id": 97,
+                "name": "Aural preparations"
+            },
+            {
+                "id": 99,
+                "name": "Mouth & Throat preparations"
+            },
+            {
+                "id": 98,
+                "name": "Nasal preparations"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Endocrine & Metabolic System drugs",
+        "subsystems": [
+            {
+                "id": 55,
+                "name": "Anti-diabetic (Oral hypoglycemic drugs)"
+            },
+            {
+                "id": 54,
+                "name": "Anti-diabetic (Parenteral hypoglycemic drugs)"
+            },
+            {
+                "id": 57,
+                "name": "Corticosteroid hormones"
+            },
+            {
+                "id": 56,
+                "name": "Drugs for Diabetic Peripheral Neuropathy"
+            },
+            {
+                "id": 58,
+                "name": "Gonadal hormones (sex hormones) and their antagonists"
+            },
+            {
+                "id": 52,
+                "name": "Hypothalamic & Pituitary hormones & Anti oestrogens"
+            },
+            {
+                "id": 59,
+                "name": "Other hormonal drugs"
+            },
+            {
+                "id": 53,
+                "name": "Thyroid hormones & Anti Thyroid drugs"
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "name": "Eye preparations"
+    },
+    {
+        "id": 1,
+        "name": "Gastrointestinal system drugs",
+        "subsystems": [
+            {
+                "id": 25,
+                "name": "Drug affecting intestinal secretions",
+                "subsystems": [
+                    {
+                        "id": 115,
+                        "name": "Bile acid sequestrants"
+                    },
+                    {
+                        "id": 116,
+                        "name": "Cholagogues, Cholelitholytics & Hepatic Protectors"
+                    },
+                    {
+                        "id": 117,
+                        "name": "Drugs affecting exocrine secretions"
+                    }
+                ]
+            },
+            {
+                "id": 20,
+                "name": "Drugs for Constipation",
+                "subsystems": [
+                    {
+                        "id": 114,
+                        "name": "Antacid with laxative action"
+                    },
+                    {
+                        "id": 112,
+                        "name": "Combined preparation for constipation"
+                    },
+                    {
+                        "id": 111,
+                        "name": "Enema & bowel cleansing solution"
+                    },
+                    {
+                        "id": 113,
+                        "name": "Other laxative preparations"
+                    }
+                ]
+            },
+            {
+                "id": 21,
+                "name": "Drugs for Diarrhea"
+            },
+            {
+                "id": 129,
+                "name": "Drugs for Dyspepsia"
+            },
+            {
+                "id": 22,
+                "name": "Drugs for Emetics"
+            },
+            {
+                "id": 128,
+                "name": "Drugs for Esophagitis"
+            },
+            {
+                "id": 127,
+                "name": "Drugs for GERD"
+            },
+            {
+                "id": 19,
+                "name": "Drugs for Peptic ulcer",
+                "subsystems": [
+                    {
+                        "id": 110,
+                        "name": "Other drugs used for peptic ulcer disease"
+                    }
+                ]
+            },
+            {
+                "id": 130,
+                "name": "Drugs for Zollinger-Ellison Syndrome"
+            },
+            {
+                "id": 23,
+                "name": "Drugs for chronic inflammatory disease(Anti-inflammatory)"
+            },
+            {
+                "id": 24,
+                "name": "Local preparation for anal and rectal disorder"
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "name": "Genito-urinary system drugs",
+        "subsystems": [
+            {
+                "id": 94,
+                "name": "Anti-kidney stone preparations"
+            },
+            {
+                "id": 93,
+                "name": "Drugs for Prostate Enlargement"
+            },
+            {
+                "id": 95,
+                "name": "Drugs used in genital problems"
+            },
+            {
+                "id": 96,
+                "name": "Other genito-urinary preparations"
+            },
+            {
+                "id": 92,
+                "name": "Urinary anti-infective"
+            }
+        ]
+    },
+    {
+        "id": 18,
+        "name": "Miscellaneous Drugs"
+    },
+    {
+        "id": 7,
+        "name": "Musculo-Skeletal System",
+        "subsystems": [
+            {
+                "id": 60,
+                "name": "Drugs for Inflammation and Rheumatic Diseases(Anti-inflammatory & Anti-rheumatic)"
+            },
+            {
+                "id": 61,
+                "name": "Drugs for Neuromuscular Disorders"
+            },
+            {
+                "id": 62,
+                "name": "Drugs for Soft- tissue Inflammation"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "Respiratory system drugs",
+        "subsystems": [
+            {
+                "id": 34,
+                "name": "Drugs for asthma & prophylaxis"
+            },
+            {
+                "id": 35,
+                "name": "Drugs for cough & cold"
+            },
+            {
+                "id": 36,
+                "name": "Respiratory stimulants & pulmonary surfactants"
+            }
+        ]
+    }
+]

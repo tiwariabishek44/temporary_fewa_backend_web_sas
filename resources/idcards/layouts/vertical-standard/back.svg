@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="26"/></clipPath>
+    <radialGradient id="blockGlow" cx="22%" cy="120%" r="120%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Noto Sans', 'Noto Sans Devanagari', Arial, sans-serif; }
+      .k { fill: #6a7482; font-size: 20px; }
+      .v { fill: #10151c; font-size: 21px; font-weight: 700; }
+    ]]></style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- white body -->
+    <rect width="638" height="1012" fill="#ffffff"/>
+
+    <!-- ===== white top area ===== -->
+    <text x="319" y="92" text-anchor="middle" fill="{{primary}}" font-size="18" font-weight="700" letter-spacing="3.5" style="text-transform:uppercase;">Scan to verify membership</text>
+    <text x="319" y="140" text-anchor="middle" fill="#10151c" font-size="31" font-weight="800">{{name}}</text>
+    <text x="319" y="168" text-anchor="middle" fill="#6a7482" font-size="20" font-weight="600" letter-spacing="2">{{member_code}}</text>
+
+    <!-- rows -->
+    <text class="k" x="58" y="228">Issued</text><text class="k" x="240" y="228">:</text><text class="v" x="258" y="228">{{issued}}</text>
+    <text class="k" x="58" y="270">Valid until</text><text class="k" x="240" y="270">:</text><text class="v" x="258" y="270">{{validity}}</text>
+    <text class="k" x="58" y="312">Phone</text><text class="k" x="240" y="312">:</text><text class="v" x="258" y="312">{{phone}}</text>
+    <text class="k" x="58" y="354">Email</text><text class="k" x="240" y="354">:</text><text class="v" x="258" y="354">{{email}}</text>
+
+    <!-- ===== primary bottom block with wave top edge ===== -->
+    <path d="M0,1012 L0,664 C100,703 213,710 319,683 C418,658 530,652 638,691 L638,1012 Z" fill="{{primary}}"/>
+    <path d="M0,1012 L0,664 C100,703 213,710 319,683 C418,658 530,652 638,691 L638,1012 Z" fill="url(#blockGlow)"/>
+    <!-- white echo stroke below the wave edge -->
+    <path d="M0,678 C100,717 213,724 319,697 C418,672 530,666 638,705" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="5"/>
+
+    <!-- white rounded QR box -->
+    <rect x="214" y="732" width="210" height="210" rx="22" fill="#ffffff"/>
+    <image x="229" y="747" width="180" height="180" href="{{qr}}" xlink:href="{{qr}}" preserveAspectRatio="xMidYMid meet"/>
+
+    <!-- org name + slogan. Shrink-to-fit sizes (TextFitter): the back draws the SAME
+         string at a smaller base than the front, so it has its own `_back` fit specs
+         in config/id-cards.php rather than reusing the front's token. -->
+    <text x="319" y="972" text-anchor="middle" fill="#ffffff" font-size="{{org_name_back_size}}" font-weight="800" letter-spacing="1.5" style="text-transform:uppercase;">{{org_name}}</text>
+    <text x="319" y="996" text-anchor="middle" fill="rgba(255,255,255,.70)" font-size="{{org_tagline_back_size}}" letter-spacing="3">{{org_tagline}}</text>
+  </g>
+</svg>

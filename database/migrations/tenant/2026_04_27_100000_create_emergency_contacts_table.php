@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('emergency_contacts', function (Blueprint $table) {
+            $table->id();
+            $table->string('title_en');
+            $table->string('title_ne');
+            $table->string('phone', 32);
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->index(['is_active', 'sort_order'], 'ec_active_sort_idx');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('emergency_contacts');
+    }
+};

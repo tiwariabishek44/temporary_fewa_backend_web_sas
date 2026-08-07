@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'title' => 'Complete Your Profile',
+    'heading' => 'Complete your profile',
+    'subheading' => 'Fill in the required information to activate your membership.',
+    'steps' => [
+        'type' => 'Type',
+        'details' => 'Details',
+        'phone' => 'Phone',
+        'documents' => 'Documents',
+        'review' => 'Review',
+    ],
+    'select_type' => 'Select your membership type',
+    'fill_details' => 'Fill in your details',
+    'phone_step' => 'Phone number',
+    'phone_label' => 'Phone number',
+    'otp_label' => 'Enter OTP code',
+    'phone_verified' => 'Phone number verified',
+    'documents_step' => 'Upload documents',
+    'review_step' => 'Review & submit',
+    'no_fields' => 'No additional fields required for this membership type.',
+    'no_documents' => 'No documents required for this membership type.',
+    'select_option' => 'Select an option',
+    'optional' => 'Optional',
+    'verified' => 'Verified',
+    'accept_terms' => 'I accept the terms and conditions and confirm that the information provided is accurate.',
+    'actions' => [
+        'continue' => 'Continue',
+        'back' => 'Back',
+        'skip' => 'Skip',
+        'send_otp' => 'Send OTP',
+        'verify' => 'Verify',
+        'submit' => 'Submit membership request',
+    ],
+];

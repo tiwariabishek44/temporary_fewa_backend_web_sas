@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Self-contained smoke fixture for the public book-flip reader.
+
+  It mirrors the real Blade component `components/public/book-reader.blade.php`
+  DOM contract exactly (two [data-book-reader] containers — one `images`, one
+  `pdf`) and loads the BUILT reader bundle from public/build.
+
+  The two placeholders below — __READER_CSS__ and __READER_JS__ — are substituted
+  by tests/Browser/book-reader-smoke.cjs with the hashed paths read live from
+  public/build/manifest.json, so this file never goes stale across rebuilds.
+  The served document is at <root>/tests/Browser/fixtures/reader-fixture.html,
+  so the reader bundle's baked-in dynamic-import URLs (/build/assets/pdf-pages-*.js
+  and the pdfjs worker) resolve against the same statically-served worktree root.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>book-reader smoke fixture</title>
+  <link rel="stylesheet" href="__READER_CSS__">
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #f3f4f6; }
+    .reader-block { width: 760px; max-width: 90vw; margin: 24px auto; }
+    .reader-block h2 { font: 600 14px sans-serif; color: #374151; }
+    /* Give the stage a real box so StPageFlip's size:'stretch' has dimensions. */
+    [data-reader-stage] { width: 100%; height: 520px; }
+  </style>
+</head>
+<body>
+
+  <div class="reader-block">
+    <h2>Images reader</h2>
+    <div class="book-reader" data-book-reader
+         data-reader-type="images"
+         data-reader-title="Smoke images"
+         data-reader-urls='["/tests/Browser/fixtures/assets/page-1.png","/tests/Browser/fixtures/assets/page-2.png"]'>
+      <div class="book-reader__controls" data-reader-controls hidden>
+        <button type="button" data-reader-view-toggle>Plain view</button>
+        <button type="button" data-reader-mute-toggle aria-pressed="false">Mute</button>
+      </div>
+      <div class="book-reader__stage" data-reader-stage hidden></div>
+      <div class="book-reader__fallback" data-reader-fallback>
+        <div class="book-reader__images">
+          <img src="/tests/Browser/fixtures/assets/page-1.png" alt="Smoke images" loading="lazy">
+          <img src="/tests/Browser/fixtures/assets/page-2.png" alt="Smoke images" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reader-block">
+    <h2>PDF reader</h2>
+    <div class="book-reader" data-book-reader
+         data-reader-type="pdf"
+         data-reader-title="Smoke pdf"
+         data-reader-url="/tests/Browser/fixtures/assets/sample.pdf">
+      <div class="book-reader__controls" data-reader-controls hidden>
+        <button type="button" data-reader-view-toggle>Plain view</button>
+        <button type="button" data-reader-mute-toggle aria-pressed="false">Mute</button>
+      </div>
+      <div class="book-reader__stage" data-reader-stage hidden></div>
+      <div class="book-reader__fallback" data-reader-fallback>
+        <a href="/tests/Browser/fixtures/assets/sample.pdf" target="_blank" rel="noopener"
+           class="book-reader__download">Open document</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="__READER_JS__"></script>
+</body>
+</html>

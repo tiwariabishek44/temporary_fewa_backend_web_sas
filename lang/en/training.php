@@ -1,0 +1,63 @@
+<?php
+
+return [
+    // Page titles (browser <title>)
+    'title' => 'Training',
+    'title_categories' => 'Training Categories',
+    'title_category_form' => 'Training Category Form',
+    'title_training_form' => 'Training Form',
+    'title_enrollments' => 'Training Enrollments',
+
+    // Training form
+    'form_edit_heading' => 'Edit Training',
+    'form_new_heading' => 'New Training',
+    'field_title_en' => 'Title (English)',
+    'field_title_ne' => 'Title (Nepali)',
+    'field_title_ko' => 'Title (Korean)',
+    'field_summary_en' => 'Summary (English)',
+    'field_summary_ne' => 'Summary (Nepali)',
+    'field_summary_ko' => 'Summary (Korean)',
+    'field_description_en' => 'Description (English)',
+    'field_description_ne' => 'Description (Nepali)',
+    'field_description_ko' => 'Description (Korean)',
+    'materials' => 'Materials',
+    'material_label_placeholder' => 'Label',
+    'material_existing' => 'existing',
+    'remove' => 'Remove',
+    'add_file' => '+ Add File',
+    'add_link' => '+ Add Link',
+    'no_materials' => 'No materials added yet.',
+    'field_category' => 'Category',
+    'choose_placeholder' => '— Choose —',
+    'access_tier' => 'Access tier',
+    'access_public' => 'Public',
+    'access_registered' => 'Registered',
+    'access_member' => 'Member',
+    'certificate_template' => 'Certificate template',
+    'none_placeholder' => '— None —',
+    'cover_image' => 'Cover image',
+    'current_cover' => 'Current',
+    'published' => 'Published',
+    'save' => 'Save',
+
+    // Mobile parity (training* keys in fewaoms_clients_apps/<client>/lib/l10n/arb/app_{en,ne}.arb).
+    // Keep in sync; both surfaces consume the same string source.
+    'shortcut_label' => 'Training',
+    'category_all' => 'All',
+    'materials_title' => 'Materials',
+    'certificate_available' => 'Certificate available',
+    'completed_label' => 'Completed',
+    'empty_message' => 'No trainings available at the moment.',
+    'load_error' => 'Could not load trainings. Please try again.',
+    'detail_load_error' => 'Could not load training details. Please try again.',
+    'enroll_button' => 'Enroll',
+    'enroll_error' => 'Enrollment failed. Please try again.',
+    'mark_complete_button' => 'Mark as Complete',
+    'complete_error' => 'Could not mark as complete. Please try again.',
+    'download_certificate' => 'Download Certificate',
+    'access' => [
+        'public' => 'Public',
+        'registered' => 'Registered',
+        'member' => 'Members only',
+    ],
+];

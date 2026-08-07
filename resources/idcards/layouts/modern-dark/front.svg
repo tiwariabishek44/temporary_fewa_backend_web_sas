@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+{{fonts_style}}
+  <!-- C5: modern-dark — dark primary bg, neon accent, geometric corners, photo right, info left -->
+
+  <!-- Dark background -->
+  <rect width="1012" height="638" fill="{{primary}}"/>
+
+  <!-- Subtle dark overlay to add depth (no gradient needed) -->
+  <rect x="0" y="0" width="1012" height="638" fill="rgba(0,0,0,0.08)"/>
+
+  <!-- Geometric corner ornaments (triangles/diagonals) — top-left -->
+  <polygon points="0,0 120,0 0,120" fill="{{accent}}" opacity="0.25"/>
+  <polygon points="0,0 80,0 0,80" fill="{{accent}}" opacity="0.35"/>
+  <polygon points="0,0 40,0 0,40" fill="{{accent}}" opacity="0.6"/>
+  <!-- top-left diagonal lines -->
+  <line x1="0" y1="140" x2="140" y2="0" stroke="{{accent}}" stroke-width="1" opacity="0.2"/>
+  <line x1="0" y1="160" x2="160" y2="0" stroke="{{accent}}" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Geometric corner ornaments — top-right -->
+  <polygon points="1012,0 892,0 1012,120" fill="{{accent}}" opacity="0.25"/>
+  <polygon points="1012,0 932,0 1012,80" fill="{{accent}}" opacity="0.35"/>
+  <polygon points="1012,0 972,0 1012,40" fill="{{accent}}" opacity="0.6"/>
+  <!-- top-right diagonal lines -->
+  <line x1="1012" y1="140" x2="872" y2="0" stroke="{{accent}}" stroke-width="1" opacity="0.2"/>
+  <line x1="1012" y1="160" x2="852" y2="0" stroke="{{accent}}" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Geometric corner ornaments — bottom-left -->
+  <polygon points="0,638 120,638 0,518" fill="{{accent}}" opacity="0.25"/>
+  <polygon points="0,638 80,638 0,558" fill="{{accent}}" opacity="0.35"/>
+  <polygon points="0,638 40,638 0,598" fill="{{accent}}" opacity="0.6"/>
+
+  <!-- Geometric corner ornaments — bottom-right -->
+  <polygon points="1012,638 892,638 1012,518" fill="{{accent}}" opacity="0.25"/>
+  <polygon points="1012,638 932,638 1012,558" fill="{{accent}}" opacity="0.35"/>
+  <polygon points="1012,638 972,638 1012,598" fill="{{accent}}" opacity="0.6"/>
+
+  <!-- Neon horizontal accent line (top) -->
+  <line x1="0" y1="90" x2="580" y2="90" stroke="{{accent}}" stroke-width="2" opacity="0.6"/>
+
+  <!-- Neon horizontal accent line (bottom) -->
+  <line x1="0" y1="548" x2="580" y2="548" stroke="{{accent}}" stroke-width="2" opacity="0.6"/>
+
+  <!-- Logo top-left -->
+  <image data-field="logo" x="48" y="22" width="60" height="60" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- Top label -->
+  <text x="124" y="52" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" font-weight="700" letter-spacing="4">MEMBERSHIP</text>
+  <text x="124" y="76" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="20" fill="{{secondary}}" font-weight="400">IDENTIFICATION CARD</text>
+
+  <!-- Member name — large -->
+  <text x="48" y="152" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" letter-spacing="3">MEMBER NAME</text>
+  <text data-field="name" x="48" y="210" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="52" fill="{{secondary}}" font-weight="700">{{name}}</text>
+
+  <!-- Neon underline for name -->
+  <line x1="48" y1="222" x2="560" y2="222" stroke="{{accent}}" stroke-width="2" opacity="0.7"/>
+
+  <!-- Member ID -->
+  <text x="48" y="270" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" letter-spacing="3">MEMBER ID</text>
+  <text data-field="member_code" x="48" y="310" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="34" fill="{{secondary}}" font-weight="700" letter-spacing="3">{{member_code}}</text>
+
+  <!-- Two-column info block -->
+  <!-- Phone -->
+  <text x="48" y="364" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" letter-spacing="3">PHONE</text>
+  <text data-field="phone" x="48" y="400" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="26" fill="{{secondary}}" font-weight="400">{{phone}}</text>
+
+  <!-- Address -->
+  <text x="48" y="450" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" letter-spacing="3">ADDRESS</text>
+  <text data-field="address" x="48" y="486" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="22" fill="{{secondary}}" font-weight="400">{{address}}</text>
+
+  <!-- Validity row — bottom left -->
+  <text x="48" y="526" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="{{accent}}" letter-spacing="3">VALID</text>
+  <text data-field="validity" x="48" y="562" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="26" fill="{{secondary}}" font-weight="600">{{validity}}</text>
+
+  <!-- Right side: Photo with neon frame -->
+  <image data-field="photo" x="630" y="60" width="340" height="430" preserveAspectRatio="xMidYMid slice" href="{{photo}}"/>
+
+  <!-- Neon photo border -->
+  <rect x="630" y="60" width="340" height="430" fill="none" stroke="{{accent}}" stroke-width="2.5"/>
+
+  <!-- Corner tick marks on photo -->
+  <line x1="630" y1="60" x2="660" y2="60" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="630" y1="60" x2="630" y2="90" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="970" y1="60" x2="940" y2="60" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="970" y1="60" x2="970" y2="90" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="630" y1="490" x2="660" y2="490" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="630" y1="490" x2="630" y2="460" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="970" y1="490" x2="940" y2="490" stroke="{{accent}}" stroke-width="4"/>
+  <line x1="970" y1="490" x2="970" y2="460" stroke="{{accent}}" stroke-width="4"/>
+
+  <!-- QR bottom right -->
+  <image data-field="qr" x="834" y="510" width="140" height="110" href="{{qr}}"/>
+  <rect x="834" y="510" width="140" height="110" fill="none" stroke="{{accent}}" stroke-width="1" opacity="0.7"/>
+  <text x="904" y="636" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="11" fill="{{accent}}" text-anchor="middle" letter-spacing="1">SCAN TO VERIFY</text>
+</svg>

@@ -1,0 +1,89 @@
+name: Build & Deploy fewaoms-saas to VPS
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to deploy (default: production)"
+        required: false
+        default: "production"
+
+# ──────────────────────────────────────────────────────────────
+# Pricing-immune flow (no GitHub-hosted runner minutes):
+#   This workflow runs on a SELF-HOSTED runner installed on vps_main
+#   (labels: self-hosted, fewaoms). The image is BUILT ON THE SERVER and
+#   deployed in place — no GHCR push/pull round-trip required.
+#
+#   1. Checkout source on the VPS runner
+#   2. Sync deploy scripts / nginx conf / compose into the compose project
+#   3. deploy/build-and-deploy.sh: docker build -> deploy.sh (LOCAL_BUILD=1)
+#      -> snapshot -> recreate FPM -> migrate -> smoke test -> rollback on fail
+#
+# One-time runner setup on vps_main (as user `fewa`, who must be in the
+# `docker` group):
+#   mkdir -p ~/actions-runner && cd ~/actions-runner
+#   curl -O -L https://github.com/actions/runner/releases/latest/download/actions-runner-linux-x64.tar.gz
+#   tar xzf actions-runner-linux-x64.tar.gz
+#   ./config.sh --url https://github.com/fewatechnologies/fewaoms-saas \
+#               --token <REPO_RUNNER_TOKEN> --labels fewaoms --unattended
+#   sudo ./svc.sh install fewa && sudo ./svc.sh start
+#
+# env/.env.production on the VPS is operator-owned and never touched by CI.
+# ──────────────────────────────────────────────────────────────
+
+env:
+  IMAGE_NAME:  ghcr.io/fewatechnologies/fewaoms-saas-web
+  COMPOSE_DIR: /home/fewa/projects/fewaoms-saas
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, fewaoms]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Compute image tag
+        id: meta
+        run: |
+          SHORT_SHA=$(git rev-parse --short=12 HEAD)
+          echo "image_tag=prod-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Tag: prod-${SHORT_SHA}"
+
+      - name: Sync deploy scripts + nginx conf + compose into compose project
+        run: |
+          mkdir -p "$COMPOSE_DIR/scripts" "$COMPOSE_DIR/docker"
+          cp -rf deploy/*           "$COMPOSE_DIR/scripts/"
+          cp -rf docker/*           "$COMPOSE_DIR/docker/"
+          cp -f docker-compose.yml  "$COMPOSE_DIR/docker-compose.yml"
+          chmod +x "$COMPOSE_DIR/scripts/"*.sh
+          chmod +x "$COMPOSE_DIR/scripts/custom-domain/"*.sh 2>/dev/null || true
+
+      - name: Build image on server & deploy
+        env:
+          IMAGE_TAG: ${{ steps.meta.outputs.image_tag }}
+        run: |
+          SRC_DIR="$GITHUB_WORKSPACE" IMAGE_TAG="$IMAGE_TAG" \
+            "$COMPOSE_DIR/scripts/build-and-deploy.sh"
+
+      - name: Summary
+        if: always()
+        env:
+          IMAGE_TAG: ${{ steps.meta.outputs.image_tag }}
+          DEPLOY_REF: ${{ inputs.ref || github.ref }}
+        run: |
+          {
+            echo "### Deploy summary"
+            echo "- Image: \`${IMAGE_NAME}:${IMAGE_TAG}\` (built on server)"
+            echo "- Ref:   \`${DEPLOY_REF}\`"
+            echo "- VPS path: \`${COMPOSE_DIR}\`"
+            echo "- Smoke URL: https://fewaoms.com/up"
+          } >> "$GITHUB_STEP_SUMMARY"

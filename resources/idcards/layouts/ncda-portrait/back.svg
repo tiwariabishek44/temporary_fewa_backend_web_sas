@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <!--
+       GEOMETRY NOTE (2026-07-23 calibration pass)
+       ──────────────────────────────────────────
+       As on the front, every coordinate and type size here was measured off the
+       physical card scan (temp-assets/ncda-idcard-mocks/ncda_back.jpeg) after
+       deskewing it (~1.0 deg) and mapping the card's four corners onto this
+       638 x 1012 canvas (11.82 px/mm). Ink-width targets (mm): INSTRUCTIONS 15.4,
+       widest bullet line 42.6, समाप्ती मिति 30.6, "If found…" 20.7, org EN 39.9,
+       org NE 40.0. The bullet LINE BREAKS also follow the card: it sets longer
+       measures than the first reproduction did, and its last bullet is one line.
+  -->
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="22"/></clipPath>
+
+    <radialGradient id="paperTint" cx="0.5" cy="0.42" r="0.82">
+      <stop offset="0.55" stop-color="{{primary}}" stop-opacity="0"/>
+      <stop offset="1" stop-color="{{primary}}" stop-opacity="0.08"/>
+    </radialGradient>
+
+    <pattern id="guilloche" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0,26 L26,0 M-6.5,6.5 L6.5,-6.5 M19.5,32.5 L32.5,19.5" fill="none" stroke="{{primary}}" stroke-width="0.7" opacity="0.045"/>
+      <path d="M0,0 L26,26 M-6.5,19.5 L6.5,32.5 M19.5,-6.5 L32.5,6.5" fill="none" stroke="{{primary}}" stroke-width="0.6" opacity="0.03"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+
+    <!-- ===== flat cyan body + faint security background (NO white overlay) ===== -->
+    <rect width="638" height="1012" fill="{{secondary}}"/>
+    <rect width="638" height="1012" fill="url(#guilloche)"/>
+    <rect width="638" height="1012" fill="url(#paperTint)"/>
+
+    <!-- ===== centred emblem watermark ===== -->
+    <image x="169" y="330" width="300" height="300" opacity="0.045" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== straight two-tone edge bar (TOP): solid RED block on the left, a small
+             gap where the cyan body shows through, then a solid NAVY block flush to
+             the right edge. Clipped to the card's rounded corners by cardClip.
+             The BACK's bars are measurably shallower than the front's on the physical
+             card (36 px top / 48 px bottom vs the front's 60) — measured on the
+             deskewed scan, and the reason INSTRUCTIONS can sit as high as it does. ===== -->
+    <rect x="0" y="0" width="98" height="36" fill="{{accent}}"/>
+    <rect x="108" y="0" width="530" height="36" fill="{{primary}}"/>
+
+    <!-- ===== INSTRUCTIONS heading (the physical card rules NO line under it) ===== -->
+    <text x="319" y="74" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="20.8" letter-spacing="2" fill="{{accent}}" text-anchor="middle">INSTRUCTIONS</text>
+
+    <!-- ===== five instruction bullets (fixed English boilerplate — spellings
+             "transferrable" and "in anyway" are preserved verbatim from the card,
+             and so are its line breaks: the card sets a wider measure than the
+             first reproduction and runs the last bullet on ONE line) ===== -->
+    <g font-family="Noto Serif, Noto Serif Devanagari, serif" font-size="15.5" fill="#16283F">
+      <rect x="51" y="95" width="16" height="16" rx="2" fill="none" stroke="{{primary}}" stroke-width="1.6"/>
+      <text x="79" y="107">This card is the property of Nepal Chemists &amp; Druggists</text>
+      <text x="79" y="135">Association, Kathmandu District Branch.</text>
+
+      <rect x="51" y="155" width="16" height="16" rx="2" fill="none" stroke="{{primary}}" stroke-width="1.6"/>
+      <text x="79" y="168">This identity card must be carried at all times at work and produced</text>
+      <text x="79" y="195">when required.</text>
+
+      <rect x="51" y="215" width="16" height="16" rx="2" fill="none" stroke="{{primary}}" stroke-width="1.6"/>
+      <text x="79" y="231">This identity card is not transferrable.</text>
+
+      <rect x="51" y="249" width="16" height="16" rx="2" fill="none" stroke="{{primary}}" stroke-width="1.6"/>
+      <text x="79" y="264">Loss or damage of this card must be brought to the notice of the</text>
+      <text x="79" y="294">admin office immediately.</text>
+
+      <rect x="51" y="312" width="16" height="16" rx="2" fill="none" stroke="{{primary}}" stroke-width="1.6"/>
+      <text x="79" y="326">Disciplinary action will be taken if this card is misused in anyway.</text>
+    </g>
+
+    <!-- ===== verification QR (SQUARE slot — contract: width == height) =====
+             The card gives the QR a 24.9 mm white field spanning almost half the
+             back; the previous 230 px slot was a third of the printed area. -->
+    <rect x="172" y="361" width="294" height="294" rx="6" fill="#FCFEFF" stroke="{{primary}}" stroke-width="1.6" stroke-opacity="0.25"/>
+    <image x="177" y="366" width="284" height="284" preserveAspectRatio="xMidYMid meet" xlink:href="{{qr}}"/>
+
+    <!-- ===== expiry (समाप्ती मिति) — compact Devanagari slash BS date =====
+         'Noto Serif' leads the stack because valid_bs is NOT always Devanagari:
+         Renderer::substitute() resolves it to the ASCII literal "Lifetime" for a
+         lifetime member (or one with no valid_until at all). NotoSerifDevanagari
+         ships no A-Z/a-z, so that word was handed to whatever came next in the
+         stack — the bare generic `serif`, which is only Noto Serif while this
+         repo's NotoSerif TTF is installed and is DejaVu Serif otherwise. A
+         different face, mid-line, on the one card that says the membership never
+         expires. Nepali runs are unaffected: Noto Serif has no Devanagari. -->
+    <text x="319" y="714" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="33.8" fill="{{primary}}" text-anchor="middle">समाप्ती मिति : {{valid_bs}}</text>
+
+    <!-- ===== if-found return block =====
+         font-style="italic" is DELIBERATE and it does survive to print. No italic
+         Noto Serif face is installed, so the obvious worry is that the browser
+         previews synthesise an oblique the production rasteriser then ignores,
+         leaving the harness showing something the card will not do. Checked
+         against real librsvg inside the app image rather than assumed:
+         `fc-match 'Noto Serif:bold:italic'` returns NotoSerif-Bold.ttf with
+         slant=110 and matrix `1 0.2 0 1` — fontconfig's synthetic-oblique rule —
+         and the rendered line is visibly sheared (246 px of ink at 60 px against
+         243 px upright). Pango/cairo honour that matrix. Keep the attribute; if
+         an italic face is ever installed it will simply be used instead. -->
+    <text x="319" y="746" font-family="Noto Serif, Noto Serif Devanagari, serif" font-style="italic" font-weight="bold" font-size="18.6" fill="{{accent}}" text-anchor="middle">If found, please return to:</text>
+
+    <!-- ===== org lockup: red caduceus at the left of the (navy) English name.
+             Same mark box as the front (52 x 82 px) — the card prints them alike. ===== -->
+    <image x="50" y="758" width="52" height="82" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- English org name = NAVY (primary); Nepali org name = RED (accent) — matches the
+         card, at the SAME size as the front (the back's lockup is not smaller), and
+         centred on x=350 because the emblem takes the left margin.
+
+         Same packing problem as the front, and the same answer. At the size that
+         reproduces the card's ink width the Devanagari name's matras reach into the
+         English line's box AND through the rule between them. The back has room ABOVE
+         the lockup that the front does not (the "If found" line ends at y=749 and the
+         contact block below is fixed), so the whole clash is opened upward and the
+         Devanagari baseline never moves:
+             English  793 -> 777      rule 804.5 -> 790      Nepali 839 (unchanged)
+         That leaves 9 px under "If found", 5 px on each side of the rule, and the
+         contact block's own 13 px gap untouched. The emblem at x=50 still brackets
+         both lines. The back could take a larger Devanagari size than the front, but
+         the two faces print alike on the card, so it takes the front's ceiling. -->
+    <text x="350" y="777" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="{{org_name_back_size}}" letter-spacing="0.3" fill="{{primary}}" text-anchor="middle">{{org_name}}</text>
+    <line x1="113" y1="790" x2="509" y2="790" stroke="{{primary}}" stroke-width="4"/>
+    <!-- free-text tenant setting: may hold Latin, so the Latin serif leads (see front.svg) -->
+    <text x="350" y="839" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="{{org_name_ne_back_size}}" fill="{{accent}}" text-anchor="middle">{{org_name_ne}}</text>
+    <text x="319" y="865" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="16.5" fill="{{primary}}" text-anchor="middle">Kathmandu District Branch</text>
+    <text x="319" y="892" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="16.5" fill="{{primary}}" text-anchor="middle">Khusibu, Kathmandu</text>
+    <text x="319" y="917" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="16.5" fill="{{primary}}" text-anchor="middle">Tel: 01-4976355, 9761729292</text>
+    <text x="319" y="944" font-family="Noto Serif, Noto Serif Devanagari, serif" font-size="16.5" fill="{{primary}}" text-anchor="middle">Email: ncdaktm2076@gmail.com</text>
+
+    <!-- ===== straight two-tone edge bar (BOTTOM): same split as the top ===== -->
+    <rect x="0" y="964" width="98" height="48" fill="{{accent}}"/>
+    <rect x="108" y="964" width="530" height="48" fill="{{primary}}"/>
+
+  </g>
+</svg>

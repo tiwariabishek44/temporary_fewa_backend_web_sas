@@ -1,0 +1,5 @@
+[
+  { "id": "0", "code": "Not Classified", "note": "FDA has not yet classified the drug." },
+  { "id": "1", "code": "A", "note": "No risk demonstrated in human studies." },
+  { "id": "2", "code": "B", "note": "Animal studies show no risk." }
+]

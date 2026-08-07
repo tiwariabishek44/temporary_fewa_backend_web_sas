@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+{{fonts_style}}
+  <!-- C3: premium-gradient — gradient bg, embossed seal, gold rim border, photo right, info left -->
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{{primary}}"/>
+      <stop offset="100%" stop-color="{{accent}}"/>
+    </linearGradient>
+    <!-- Gold color constant for trim elements -->
+  </defs>
+
+  <!-- Gradient background -->
+  <rect width="1012" height="638" fill="url(#bgGrad)"/>
+
+  <!-- Gold outer border (rim) -->
+  <rect x="10" y="10" width="992" height="618" fill="none" stroke="#D4AF37" stroke-width="4" rx="6"/>
+  <!-- Inner gold border -->
+  <rect x="18" y="18" width="976" height="602" fill="none" stroke="#D4AF37" stroke-width="1.5" rx="4" opacity="0.6"/>
+
+  <!-- Embossed org seal (decorative SVG circles behind text, left-center area) -->
+  <circle cx="280" cy="330" r="220" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+  <circle cx="280" cy="330" r="180" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  <circle cx="280" cy="330" r="140" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+  <!-- Seal cross/star lines -->
+  <line x1="280" y1="150" x2="280" y2="510" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <line x1="100" y1="330" x2="460" y2="330" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <line x1="153" y1="183" x2="407" y2="477" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <line x1="407" y1="183" x2="153" y2="477" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+  <!-- Logo top-left -->
+  <image data-field="logo" x="36" y="36" width="72" height="72" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- Gold horizontal line under logo row -->
+  <line x1="36" y1="120" x2="620" y2="120" stroke="#D4AF37" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- MEMBERSHIP CARD label -->
+  <text x="124" y="66" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="13" fill="#D4AF37" font-weight="700" letter-spacing="3">PREMIUM MEMBERSHIP</text>
+  <text x="124" y="98" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="20" fill="{{secondary}}" font-weight="400">IDENTIFICATION CARD</text>
+
+  <!-- Member name (prominent) -->
+  <text x="44" y="170" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" letter-spacing="2" font-weight="600">MEMBER NAME</text>
+  <text data-field="name" x="44" y="216" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="50" fill="{{secondary}}" font-weight="700">{{name}}</text>
+
+  <!-- Gold underline -->
+  <line x1="44" y1="228" x2="500" y2="228" stroke="#D4AF37" stroke-width="2" opacity="0.8"/>
+
+  <!-- Member code -->
+  <text x="44" y="268" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" letter-spacing="2">MEMBER ID</text>
+  <text data-field="member_code" x="44" y="304" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="30" fill="{{secondary}}" font-weight="700" letter-spacing="3">{{member_code}}</text>
+
+  <!-- Phone -->
+  <text x="44" y="352" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" letter-spacing="2">PHONE</text>
+  <text data-field="phone" x="44" y="388" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="26" fill="{{secondary}}" font-weight="500">{{phone}}</text>
+
+  <!-- Address -->
+  <text x="44" y="432" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" letter-spacing="2">ADDRESS</text>
+  <text data-field="address" x="44" y="468" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="22" fill="{{secondary}}" font-weight="400">{{address}}</text>
+
+  <!-- Validity -->
+  <text x="44" y="512" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" letter-spacing="2">VALID</text>
+  <text data-field="validity" x="44" y="548" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="24" fill="{{secondary}}" font-weight="600">{{validity}}</text>
+
+  <!-- Right side: Photo -->
+  <image data-field="photo" x="658" y="60" width="290" height="360" preserveAspectRatio="xMidYMid slice" href="{{photo}}"/>
+
+  <!-- Gold photo frame -->
+  <rect x="658" y="60" width="290" height="360" fill="none" stroke="#D4AF37" stroke-width="3"/>
+  <!-- Corner ornaments on photo -->
+  <line x1="658" y1="60" x2="690" y2="60" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="658" y1="60" x2="658" y2="92" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="948" y1="60" x2="916" y2="60" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="948" y1="60" x2="948" y2="92" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="658" y1="420" x2="690" y2="420" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="658" y1="420" x2="658" y2="388" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="948" y1="420" x2="916" y2="420" stroke="#D4AF37" stroke-width="4"/>
+  <line x1="948" y1="420" x2="948" y2="388" stroke="#D4AF37" stroke-width="4"/>
+
+  <!-- QR code bottom-right -->
+  <image data-field="qr" x="828" y="452" width="150" height="150" href="{{qr}}"/>
+  <rect x="828" y="452" width="150" height="150" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.7"/>
+  <text x="903" y="616" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="12" fill="#D4AF37" text-anchor="middle" letter-spacing="1">SCAN TO VERIFY</text>
+
+  <!-- Bottom gold strip -->
+  <rect x="10" y="605" width="610" height="23" fill="rgba(212,175,55,0.12)"/>
+</svg>

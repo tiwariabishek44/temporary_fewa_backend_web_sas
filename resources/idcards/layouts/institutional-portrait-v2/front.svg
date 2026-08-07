@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="22"/></clipPath>
+
+    <!-- paper edge tint: transparent centre -> faint primary wash toward the corners -->
+    <radialGradient id="paperTint" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0.52" stop-color="{{primary}}" stop-opacity="0"/>
+      <stop offset="1" stop-color="{{primary}}" stop-opacity="0.09"/>
+    </radialGradient>
+
+    <!-- guilloche security cross-hatch (thin diagonal lines, low opacity, tokenised primary) -->
+    <pattern id="guilloche" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0,26 L26,0 M-6.5,6.5 L6.5,-6.5 M19.5,32.5 L32.5,19.5" fill="none" stroke="{{primary}}" stroke-width="0.7" opacity="0.05"/>
+      <path d="M0,0 L26,26 M-6.5,19.5 L6.5,32.5 M19.5,-6.5 L32.5,6.5" fill="none" stroke="{{primary}}" stroke-width="0.6" opacity="0.035"/>
+    </pattern>
+
+    <!-- navy depth (white sheen top, shadow bottom) painted over {{primary}} -->
+    <linearGradient id="navyDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.30"/>
+    </linearGradient>
+
+    <!-- gold sheen (bright top, deep bottom) painted over {{secondary}} -->
+    <linearGradient id="goldSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- red sheen for the title ribbon painted over {{accent}} -->
+    <linearGradient id="redSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.26"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+
+    <!-- ===== paper body + security background ===== -->
+    <rect width="638" height="1012" fill="#FFFFFF"/>
+    <rect width="638" height="1012" fill="url(#guilloche)"/>
+    <rect width="638" height="1012" fill="url(#paperTint)"/>
+
+    <!-- ===== centred emblem watermark ===== -->
+    <image x="41" y="228" width="556" height="556" opacity="0.09" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== curved navy header ===== -->
+    <path id="hdrPath" d="M0,0 H638 V182 Q319,250 0,182 Z" fill="{{primary}}"/>
+    <clipPath id="hdrClip"><use xlink:href="#hdrPath"/></clipPath>
+    <g clip-path="url(#hdrClip)">
+      <path d="M0,0 H638 V182 Q319,250 0,182 Z" fill="url(#navyDepth)"/>
+    </g>
+
+    <!-- ===== full-width gold band tapering to sharp points at both edges ===== -->
+    <path d="M0,163 Q319,183 638,163 Q319,240 0,163 Z" fill="{{secondary}}"/>
+    <path d="M0,163 Q319,183 638,163 Q319,240 0,163 Z" fill="url(#goldSheen)"/>
+    <path d="M0,163 Q319,183 638,163" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- ===== registration numbers (top corners) ===== -->
+    <text x="26" y="34" font-family="Noto Sans Devanagari, sans-serif" font-size="15" font-weight="bold" fill="#CBD6F2">{{reg_no_primary}}</text>
+    <text x="612" y="34" font-family="Noto Sans Devanagari, sans-serif" font-size="15" font-weight="bold" fill="#CBD6F2" text-anchor="end">{{reg_no_secondary}}</text>
+
+    <!-- ===== emblem (left) =====
+         The "bg around the logo" the owner asked to remove was the WHITE MEDALLION:
+           a white plate circle (r=52, fill #FFFFFF)  — REMOVED (the visible plate)
+           a gold ring circle (r=52, secondary stroke) — REMOVED (the ring)
+         so a transparent emblem now sits straight on the navy header with no plate.
+
+         The circular CLIP is KEPT (it is not a background — it is the emblem's own
+         silhouette). Real tenant emblems are round seals, and many are shipped as an
+         opaque raster on a solid square backdrop (NCDA's logo.png is a seal on a
+         BLACK square). Without the clip that backdrop renders as a hard square with
+         corners poking onto the navy band; with it the emblem crops to a clean disc.
+         The clip only ever trims the already-transparent corners of a round logo, so
+         it is a no-op for the clean-transparent case the owner wants and a rescue for
+         the opaque-raster case. Slot unchanged (98x98 @ 31,57). -->
+    <clipPath id="embClip"><circle cx="80" cy="106" r="47"/></clipPath>
+    <image x="31" y="57" width="98" height="98" clip-path="url(#embClip)" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== organisation identity (centred right of emblem) =====
+         font-size is resolved server-side (App\Services\IdCards\TextFitter, boxes in
+         config/id-cards.php presets.institutional-portrait-v2.text_fit): the org name
+         is free-text, and a long one (NCDA's Devanagari name is 36 characters) used to
+         run past the card edge and get clipped. It now shrinks to fit the 464-unit box
+         between the emblem and the right gutter. Names that already fit keep 30/18. -->
+    <text x="376" y="92" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="{{org_name_ne_size}}" fill="#FFFFFF" text-anchor="middle">{{org_name_ne}}</text>
+    <text x="376" y="124" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="{{org_name_size}}" letter-spacing="0.4" fill="{{secondary}}" text-anchor="middle">{{org_name}}</text>
+    <text x="376" y="150" font-family="Noto Sans Devanagari, sans-serif" font-size="16" font-weight="bold" fill="#E7EEFF" text-anchor="middle">{{estd}}</text>
+
+    <!-- ===== title ribbon (red, notched ends) ===== -->
+    <path d="M196,236 L442,236 L423,260 L442,284 L196,284 L215,260 Z" fill="{{accent}}"/>
+    <path d="M196,236 L442,236 L423,260 L442,284 L196,284 L215,260 Z" fill="url(#redSheen)"/>
+    <path d="M200,284 L214,284 L206,296 Z" fill="{{accent}}" opacity="0.55"/>
+    <path d="M424,284 L438,284 L432,296 Z" fill="{{accent}}" opacity="0.55"/>
+    <text x="319" y="270" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="27" fill="#FFFFFF" text-anchor="middle">परिचय-पत्र</text>
+
+    <!-- ===== member photo (framed portrait) ===== -->
+    <rect x="230" y="306" width="178" height="210" rx="4" fill="#BCD4F0"/>
+    <rect x="235" y="311" width="168" height="200" rx="2" fill="#DBE7F6"/>
+    <clipPath id="photoClip"><rect x="235" y="311" width="168" height="200" rx="2"/></clipPath>
+    <image x="235" y="311" width="168" height="200" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice" xlink:href="{{photo}}"/>
+    <rect x="230" y="306" width="178" height="210" rx="4" fill="none" stroke="{{primary}}" stroke-width="1" opacity="0.18"/>
+
+    <!-- ===== certifying signature + attestation =====
+         Signature image is 2x its original footprint (300x68, was 150x34),
+         centred on the card's vertical axis (x=169..469, midpoint 319) and
+         STRADDLES the photo's bottom edge 50/50 (photo ends at y=516; image
+         y=482=516-68/2, so 34px overlaps up into the photo and 34px extends
+         down below it — vertically centred on the boundary). Because this
+         image is drawn AFTER the photo in document order, the overlapping
+         half renders on top of the photo, like a stamp. The caption +
+         president name baselines preserve the original ~22px offset from
+         the signature's bottom edge (550+22=572, 572+22=594) — the same
+         spacing that read as comfortable when the signature sat flush;
+         "नाम" row and everything below are UNCHANGED (594→646 leaves 52px
+         clearance, more than before). -->
+    <image x="169" y="482" width="300" height="68" preserveAspectRatio="xMidYMid meet" xlink:href="{{president_signature}}"/>
+    <text x="319" y="572" font-family="Noto Sans Devanagari, sans-serif" font-size="16" fill="#1A1A1A" text-anchor="middle">प्रमाणित गर्ने</text>
+    <text x="319" y="594" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="18" fill="{{primary}}" text-anchor="middle">{{president_name}}</text>
+
+    <!-- ===== member field rows =====
+         Row "नाम" (name) is FIXED — always shown, not tenant-configurable.
+         Rows 1-6 below are GENERIC and tenant-configurable via the superadmin
+         field-slot picker (App\Livewire\Superadmin\Tenants\TenantIdCard):
+         BOTH the label and the value are tokens, resolved positionally by
+         App\Services\IdCards\IssueService::applyFieldSlotMap() from
+         options_json['fields'] (the Nth entry that carries a label_ne becomes
+         field_slot_N / field_slot_N_label). This is what lets a tenant point
+         ANY of their available fields — not just a hardcoded six — at a row,
+         with the printed label always matching what's actually shown.
+         Each row is wrapped `<g data-field="field_slot_N">…</g>` (leaf
+         `<text>` markup only, no nested `<g>` — required by the matcher, see
+         Renderer::stripBlankFieldGroups()), so Renderer::substitute() drops
+         the WHOLE row — label, colon and value — when field_slot_N resolves
+         blank (a tenant picked fewer than six fields, or the chosen field has
+         no value for this member), instead of leaving a bare "Label :"
+         behind. Same mechanism that hides Rolpali's now-removed contact_no
+         row on the pre-picker default map. -->
+    <g font-family="Noto Sans Devanagari, sans-serif" font-size="20">
+      <!-- नाम -->
+      <text x="40" y="646" font-weight="bold" fill="{{primary}}">नाम</text>
+      <text x="212" y="646" font-weight="bold" fill="{{primary}}">:</text>
+      <text x="228" y="646" font-weight="600" fill="#1A1A1A">{{name}}</text>
+      <!-- configurable row 1 -->
+      <g data-field="field_slot_1">
+        <text x="40" y="682" font-weight="bold" fill="{{primary}}">{{field_slot_1_label}}</text>
+        <text x="212" y="682" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="682" font-weight="600" fill="#1A1A1A">{{field_slot_1}}</text>
+      </g>
+      <!-- configurable row 2 -->
+      <g data-field="field_slot_2">
+        <text x="40" y="718" font-weight="bold" fill="{{primary}}">{{field_slot_2_label}}</text>
+        <text x="212" y="718" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="718" font-weight="600" fill="#1A1A1A">{{field_slot_2}}</text>
+      </g>
+      <!-- configurable row 3 -->
+      <g data-field="field_slot_3">
+        <text x="40" y="754" font-weight="bold" fill="{{primary}}">{{field_slot_3_label}}</text>
+        <text x="212" y="754" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="754" font-weight="600" fill="#1A1A1A">{{field_slot_3}}</text>
+      </g>
+      <!-- configurable row 4 -->
+      <g data-field="field_slot_4">
+        <text x="40" y="790" font-weight="bold" fill="{{primary}}">{{field_slot_4_label}}</text>
+        <text x="212" y="790" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="790" font-weight="600" fill="#1A1A1A">{{field_slot_4}}</text>
+      </g>
+      <!-- configurable row 5 -->
+      <g data-field="field_slot_5">
+        <text x="40" y="826" font-weight="bold" fill="{{primary}}">{{field_slot_5_label}}</text>
+        <text x="212" y="826" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="826" font-weight="600" fill="#1A1A1A">{{field_slot_5}}</text>
+      </g>
+      <!-- configurable row 6 -->
+      <g data-field="field_slot_6">
+        <text x="40" y="862" font-weight="bold" fill="{{primary}}">{{field_slot_6_label}}</text>
+        <text x="212" y="862" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="228" y="862" font-weight="600" fill="#1A1A1A">{{field_slot_6}}</text>
+      </g>
+    </g>
+
+    <!-- ===== issue / expiry dates (red, dashed divider) ===== -->
+    <line x1="40" y1="886" x2="598" y2="886" stroke="{{accent}}" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.4"/>
+    <g font-family="Noto Sans Devanagari, sans-serif" font-size="20" font-weight="bold" fill="{{accent}}">
+      <text x="40" y="918">जारी मिति</text>
+      <text x="212" y="918">:</text>
+      <text x="228" y="918">{{issue_bs}}</text>
+      <text x="40" y="952">समाप्त मिति</text>
+      <text x="212" y="952">:</text>
+      <text x="228" y="952">{{valid_bs}}</text>
+    </g>
+
+    <!-- ===== two-tone footer bar ===== -->
+    <rect x="0" y="982" width="638" height="30" fill="{{primary}}"/>
+    <rect x="0" y="982" width="638" height="8" fill="{{secondary}}"/>
+    <rect x="0" y="982" width="638" height="2.4" fill="#FFFFFF" opacity="0.5"/>
+
+  </g>
+</svg>

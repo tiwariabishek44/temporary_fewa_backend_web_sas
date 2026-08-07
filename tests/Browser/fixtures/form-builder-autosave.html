@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>autosave harness — form builder shape</title>
+    <link rel="stylesheet" href="/public/vendor/trix/trix.css">
+    <script src="/public/vendor/trix/trix.umd.min.js"></script>
+</head>
+<body>
+<!--
+    Static harness for tests/Browser/admin-autosave-form-builder.smoke.cjs.
+
+    Reproduces the DOM SHAPE of /admin/forms/{form}/edit — a Livewire root, the
+    bilingual meta inputs, two REAL <trix-editor> blocks with their hidden backing
+    inputs, an indexed options repeater, a confidential field and a file input —
+    without needing a booted tenant. Real Trix is loaded from public/vendor so the
+    capture/restore path is exercised against the actual editor, which jsdom
+    cannot do.
+
+    ?scope=<s> overrides data-autosave-scope so the test can prove that one
+    identity is never offered another identity's draft.
+    ?rows=<n> renders n repeater rows so the indexed match-or-skip rule can be
+    driven from the test.
+-->
+<main
+    data-autosave-root
+    data-autosave-scope="t7:a3"
+    data-autosave-i18n-message="Unsaved changes — :count field(s) restorable."
+    data-autosave-i18n-restore="Restore it"
+    data-autosave-i18n-discard="Throw away"
+    data-autosave-i18n-attachments="Attachments are not saved."
+>
+    <div id="lw-root" wire:id="lw-form-builder">
+        <label>Title EN <input type="text" id="title-en" wire:model="meta.title_en" value=""></label>
+
+        <div wire:ignore>
+            <input id="form-description-en" type="hidden" value="">
+            <trix-editor input="form-description-en"></trix-editor>
+        </div>
+
+        <div wire:ignore>
+            <input id="form-description-ne" type="hidden" value="">
+            <trix-editor input="form-description-ne"></trix-editor>
+        </div>
+
+        <div id="options"></div>
+
+        <label>Citizenship no
+            <input type="text" id="citizenship" wire:model="field.citizenship_number" value="">
+        </label>
+
+        <label>Banner <input type="file" id="banner" name="bannerUpload"></label>
+    </div>
+</main>
+
+<script>
+    const params = new URLSearchParams(location.search);
+    const root = document.querySelector('[data-autosave-root]');
+
+    if (params.has('scope')) {
+        root.setAttribute('data-autosave-scope', params.get('scope'));
+    }
+
+    // wire:snapshot must be set from JS: writing a JSON attribute with quotes
+    // straight into the fixture markup is fragile, and this mirrors exactly what
+    // Livewire renders (memo.name is the stable component alias).
+    document.getElementById('lw-root').setAttribute(
+        'wire:snapshot',
+        JSON.stringify({ data: {}, memo: { id: 'lw-form-builder', name: 'admin.forms.form-builder' } })
+    );
+
+    // The field editor is gated behind @if ($showFieldModal) in the real builder,
+    // so it is absent from the DOM after a reload. window.__openFieldModal()
+    // stands in for the Livewire morph that inserts it when "Add field" is
+    // clicked — the case the re-plan hook exists for.
+    window.__openFieldModal = () => {
+        if (document.getElementById('field-modal')) return;
+        const modal = document.createElement('div');
+        modal.id = 'field-modal';
+        modal.innerHTML = '<label>Label EN <input type="text" id="field-label-en" wire:model="field.label_en" value=""></label>';
+        document.getElementById('lw-root').appendChild(modal);
+    };
+    if (params.has('modal')) window.__openFieldModal();
+
+    const rows = parseInt(params.get('rows') || '2', 10);
+    document.getElementById('options').innerHTML = Array.from({ length: rows }, (_, i) => `
+        <label>opt ${i} value <input type="text" data-row-value="${i}" wire:model="field.options_json.${i}.value" value=""></label>
+        <label>opt ${i} label <input type="text" data-row-label="${i}" wire:model="field.options_json.${i}.label_en" value=""></label>
+    `).join('');
+</script>
+<script type="module" src="/resources/js/admin-autosave.js"></script>
+</body>
+</html>

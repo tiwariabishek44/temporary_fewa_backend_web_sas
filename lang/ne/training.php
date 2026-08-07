@@ -1,0 +1,63 @@
+<?php
+
+return [
+    // Page titles (browser <title>)
+    'title' => 'तालिम',
+    'title_categories' => 'तालिम वर्गहरू',
+    'title_category_form' => 'तालिम वर्ग फारम',
+    'title_training_form' => 'तालिम फारम',
+    'title_enrollments' => 'तालिम भर्ना',
+
+    // Training form
+    'form_edit_heading' => 'तालिम सम्पादन',
+    'form_new_heading' => 'नयाँ तालिम',
+    'field_title_en' => 'शीर्षक (अंग्रेजी)',
+    'field_title_ne' => 'शीर्षक (नेपाली)',
+    'field_title_ko' => 'शीर्षक (कोरियाली)',
+    'field_summary_en' => 'सारांश (अंग्रेजी)',
+    'field_summary_ne' => 'सारांश (नेपाली)',
+    'field_summary_ko' => 'सारांश (कोरियाली)',
+    'field_description_en' => 'विवरण (अंग्रेजी)',
+    'field_description_ne' => 'विवरण (नेपाली)',
+    'field_description_ko' => 'विवरण (कोरियाली)',
+    'materials' => 'सामग्रीहरू',
+    'material_label_placeholder' => 'लेबल',
+    'material_existing' => 'अवस्थित',
+    'remove' => 'हटाउनुहोस्',
+    'add_file' => '+ फाइल थप्नुहोस्',
+    'add_link' => '+ लिङ्क थप्नुहोस्',
+    'no_materials' => 'अहिलेसम्म कुनै सामग्री थपिएको छैन।',
+    'field_category' => 'श्रेणी',
+    'choose_placeholder' => '— छान्नुहोस् —',
+    'access_tier' => 'पहुँच तह',
+    'access_public' => 'सार्वजनिक',
+    'access_registered' => 'दर्ता भएको',
+    'access_member' => 'सदस्य',
+    'certificate_template' => 'प्रमाणपत्र टेम्प्लेट',
+    'none_placeholder' => '— कुनै पनि होइन —',
+    'cover_image' => 'कभर छवि',
+    'current_cover' => 'हालको',
+    'published' => 'प्रकाशित',
+    'save' => 'सुरक्षित गर्नुहोस्',
+
+    // Mobile parity (training* keys in fewaoms_clients_apps/<client>/lib/l10n/arb/app_{en,ne}.arb).
+    // Keep in sync; both surfaces consume the same string source.
+    'shortcut_label' => 'तालिम',
+    'category_all' => 'सबै',
+    'materials_title' => 'सामग्रीहरू',
+    'certificate_available' => 'प्रमाणपत्र उपलब्ध',
+    'completed_label' => 'सम्पन्न',
+    'empty_message' => 'हाल कुनै तालिम उपलब्ध छैन।',
+    'load_error' => 'तालिमहरू लोड गर्न सकिएन। कृपया पुन: प्रयास गर्नुहोस्।',
+    'detail_load_error' => 'तालिम विवरण लोड गर्न सकिएन। कृपया पुन: प्रयास गर्नुहोस्।',
+    'enroll_button' => 'भर्ना हुनुहोस्',
+    'enroll_error' => 'भर्ना असफल भयो। कृपया पुन: प्रयास गर्नुहोस्।',
+    'mark_complete_button' => 'सम्पन्न गर्नुहोस्',
+    'complete_error' => 'सम्पन्न गर्न सकिएन। कृपया पुन: प्रयास गर्नुहोस्।',
+    'download_certificate' => 'प्रमाणपत्र डाउनलोड गर्नुहोस्',
+    'access' => [
+        'public' => 'सार्वजनिक',
+        'registered' => 'दर्तावाला',
+        'member' => 'सदस्यमात्र',
+    ],
+];

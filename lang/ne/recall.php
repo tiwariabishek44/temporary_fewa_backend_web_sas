@@ -1,0 +1,71 @@
+<?php
+
+return [
+    // Page titles (browser <title>)
+    'title' => 'रिकल सूचनाहरू',
+    'title_form_new' => 'नयाँ रिकल',
+    'title_form_edit' => 'रिकल सम्पादन',
+    'title_detail' => 'रिकल विवरण',
+    'title_reports_inbox' => 'रिकल रिपोर्ट इनबक्स',
+
+    // ट्याब लेबलहरू — dotted keys मात्र प्रयोग गर्नुहोस्।
+    'tab_notices' => 'सूचनाहरू',
+    'tab_reports' => 'रिपोर्टहरू',
+
+    // Index
+    'recall_notices' => 'रिकल सूचनाहरू',
+    'new_recall' => '+ नयाँ रिकल',
+    'all_statuses' => 'सबै स्थिति',
+    'status_draft' => 'मस्यौदा',
+    'status_published' => 'प्रकाशित',
+    'status_withdrawn' => 'फिर्ता लिइएको',
+    'search_title' => 'शीर्षक खोज्नुहोस्…',
+    'col_title' => 'शीर्षक',
+    'col_items' => 'वस्तुहरू',
+    'col_status' => 'स्थिति',
+    'col_scope' => 'दायरा',
+    'col_published' => 'प्रकाशित',
+    'col_reports' => 'प्रतिवेदनहरू',
+    'col_action' => 'कार्य',
+    'view' => 'हेर्नुहोस्',
+    'no_recalls_yet' => 'अहिलेसम्म कुनै रिकल छैन।',
+
+    // Form
+    'edit_recall' => 'रिकल सम्पादन',
+    'new_recall_heading' => 'नयाँ रिकल',
+    'title_en' => 'शीर्षक (अंग्रेजी)',
+    'title_ne' => 'शीर्षक (नेपाली)',
+    'description_en' => 'विवरण (अंग्रेजी)',
+    'description_ne' => 'विवरण (नेपाली)',
+    'reason_en' => 'कारण (अंग्रेजी, वैकल्पिक)',
+    'reason_ne' => 'कारण (नेपाली, वैकल्पिक)',
+    'title_ko' => 'शीर्षक (कोरियन)',
+    'description_ko' => 'विवरण (कोरियन)',
+    'reason_ko' => 'कारण (कोरियन, वैकल्पिक)',
+    'link_medicine_heading' => 'क्याटलगबाट औषधि जोड्नुहोस् (वैकल्पिक)',
+    'search_catalog' => 'क्याटलग खोज्नुहोस्',
+    'catalog_placeholder' => '२+ अक्षर टाइप गर्नुहोस्…',
+    'catalog_medicine_linked' => 'क्याटलग औषधि जोडिएको:',
+    'recalled_medicines' => 'रिकल गरिएका औषधिहरू',
+    'medicine_name' => 'औषधिको नाम',
+    'batch_number' => 'ब्याच नम्बर',
+    'manufacturer' => 'उत्पादक',
+    'mfg_date' => 'उत्पादन मिति',
+    'exp_date' => 'म्याद समाप्ति मिति',
+    'item_reason' => 'वस्तु-विशेष कारण (वैकल्पिक)',
+    'remove' => 'हटाउनुहोस्',
+    'add_another_medicine' => '+ अर्को औषधि थप्नुहोस्',
+    'save_draft' => 'मस्यौदा सुरक्षित गर्नुहोस्',
+    'publish_now' => 'अहिले प्रकाशित गर्नुहोस्',
+
+    // Reports inbox
+    'standalone_reports' => 'स्वतन्त्र रिकल प्रतिवेदनहरू',
+    'standalone_reports_hint' => 'प्रकाशित रिकल सूचनासँग नजोडिएका फार्मेसीहरूले पेश गरेका प्रतिवेदनहरू।',
+    'col_submitted' => 'पेश गरिएको',
+    'col_pharmacy' => 'फार्मेसी',
+    'col_product' => 'उत्पादन',
+    'col_batch' => 'ब्याच',
+    'col_stock_in' => 'स्टक-इन',
+    'convert_to_notice' => 'रिकल सूचनामा रूपान्तरण गर्नुहोस्',
+    'inbox_empty' => 'इनबक्स खाली छ।',
+];

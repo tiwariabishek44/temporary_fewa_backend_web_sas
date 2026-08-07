@@ -1,0 +1,600 @@
+{
+  "manifest_version": "1.2",
+  "app_version": "1.0.5",
+  "generated_from": "oms_core SDUI registries (tool/gen_sdui_manifest.dart)",
+  "surfaces": [
+    "home"
+  ],
+  "nav": [
+    {
+      "tag": "home",
+      "label": "Home",
+      "surface_type": "sdui",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "training",
+      "label": "Training",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "business",
+      "label": "Business",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "about",
+      "label": "About",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "connect",
+      "label": "Connect",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "membership",
+      "label": "Members",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "events",
+      "label": "Events",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "loans",
+      "label": "Loans",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "you",
+      "label": "You",
+      "surface_type": "page",
+      "min_app_version": "1.0.4"
+    },
+    {
+      "tag": "activities",
+      "label": "Activities",
+      "surface_type": "page",
+      "min_app_version": "1.0.5"
+    }
+  ],
+  "widgets": [
+    {
+      "tag": "hero_banner",
+      "label": "Hero Banner",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "Featured 16:9 banner at the top of home. Image with gradient fallback, title + subtitle, whole-card tap action.",
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "filled_by": "admin",
+          "description": "Heading shown over the banner."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "filled_by": "admin",
+          "description": "Secondary line under the title."
+        },
+        {
+          "name": "image_url",
+          "type": "image_url",
+          "filled_by": "admin",
+          "description": "Background image; gradient fallback if empty."
+        },
+        {
+          "name": "action",
+          "type": "action",
+          "filled_by": "admin",
+          "description": "Tap target for the whole banner."
+        },
+        {
+          "name": "viewer_name",
+          "type": "string",
+          "filled_by": "viewer",
+          "description": "The signed-in member's display name, for a personal greeting."
+        }
+      ]
+    },
+    {
+      "tag": "shortcuts",
+      "label": "Shortcuts",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "Grid of quick-access tiles. Each tile carries its own icon, label, colour and tap action.",
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "filled_by": "app",
+          "description": "Section heading. App-owned chrome."
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "filled_by": "app",
+          "description": "Small label above the title. App-owned."
+        },
+        {
+          "name": "per_row",
+          "type": "int",
+          "filled_by": "admin",
+          "default": 3,
+          "description": "Tiles per row."
+        },
+        {
+          "name": "tiles",
+          "type": "list",
+          "required": true,
+          "filled_by": "admin",
+          "description": "The quick-access tiles, in order.",
+          "item": {
+            "type": "object",
+            "filled_by": "admin",
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "filled_by": "admin",
+                "description": "Stable tile id."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "filled_by": "admin",
+                "description": "Tile caption."
+              },
+              {
+                "name": "icon",
+                "type": "icon_id",
+                "filled_by": "admin",
+                "description": "Icon id from the icon vocabulary."
+              },
+              {
+                "name": "color",
+                "type": "hex_color",
+                "filled_by": "admin",
+                "description": "Tile accent colour (#RRGGBB)."
+              },
+              {
+                "name": "action",
+                "type": "action",
+                "filled_by": "admin",
+                "description": "Tap target."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "content_rail",
+      "label": "Content Rail",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "Horizontally-scrolling cards (news / notices / events), fed from live tenant content. Self-hides when its source is empty.",
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "filled_by": "app",
+          "description": "Rail heading. App-owned, derived from source."
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "required": true,
+          "filled_by": "admin",
+          "values": [
+            "news",
+            "notices",
+            "events"
+          ],
+          "description": "Which tenant feed fills this rail."
+        },
+        {
+          "name": "see_all_action",
+          "type": "action",
+          "filled_by": "admin",
+          "description": "Optional \"see all\" tap target."
+        },
+        {
+          "name": "items",
+          "type": "list",
+          "required": true,
+          "filled_by": "composer",
+          "description": "The cards, in order. Filled by the composer from `source`.",
+          "item": {
+            "type": "object",
+            "filled_by": "admin",
+            "fields": [
+              {
+                "name": "title",
+                "type": "string",
+                "filled_by": "composer",
+                "description": "Card title."
+              },
+              {
+                "name": "image_url",
+                "type": "image_url",
+                "filled_by": "composer",
+                "description": "Card image."
+              },
+              {
+                "name": "meta",
+                "type": "string",
+                "filled_by": "composer",
+                "description": "Caption line, e.g. \"2 days ago\"."
+              },
+              {
+                "name": "action",
+                "type": "action",
+                "filled_by": "composer",
+                "description": "Tap target."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "update_list",
+      "label": "Update List",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "Vertical list of recent updates / notices. Self-hides when its source is empty.",
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "filled_by": "app",
+          "description": "List heading. App-owned, derived from source."
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "required": true,
+          "filled_by": "admin",
+          "values": [
+            "news",
+            "notices",
+            "events"
+          ],
+          "description": "Which tenant feed fills this list. Also localises the heading."
+        },
+        {
+          "name": "items",
+          "type": "list",
+          "required": true,
+          "filled_by": "composer",
+          "description": "The rows, in order. Filled by the composer from `source`.",
+          "item": {
+            "type": "object",
+            "filled_by": "admin",
+            "fields": [
+              {
+                "name": "title",
+                "type": "string",
+                "filled_by": "composer",
+                "description": "Row title."
+              },
+              {
+                "name": "kind",
+                "type": "string",
+                "filled_by": "composer",
+                "description": "Badge derived from `source`."
+              },
+              {
+                "name": "meta",
+                "type": "string",
+                "filled_by": "composer",
+                "description": "Caption line."
+              },
+              {
+                "name": "action",
+                "type": "action",
+                "filled_by": "composer",
+                "description": "Tap target."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "info_card",
+      "label": "Info Card",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "A single highlighted card with an optional image and CTA.",
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "filled_by": "admin",
+          "description": "Card title."
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "filled_by": "admin",
+          "description": "Card body text."
+        },
+        {
+          "name": "image_url",
+          "type": "image_url",
+          "filled_by": "admin",
+          "description": "Optional image."
+        },
+        {
+          "name": "action_label",
+          "type": "string",
+          "filled_by": "app",
+          "description": "CTA label. App-owned chrome."
+        },
+        {
+          "name": "action",
+          "type": "action",
+          "filled_by": "admin",
+          "description": "CTA tap target."
+        }
+      ]
+    },
+    {
+      "tag": "membership_card",
+      "label": "Membership Card",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "The logged-in member's status card (code, type, renewal). Self-hides for a guest or a signed-in non-member.",
+      "schema": [
+        {
+          "name": "member_name",
+          "type": "string",
+          "required": true,
+          "filled_by": "viewer",
+          "description": "Member display name."
+        },
+        {
+          "name": "membership_type",
+          "type": "string",
+          "filled_by": "viewer",
+          "description": "e.g. \"Gold\", \"Lifetime\"."
+        },
+        {
+          "name": "member_code",
+          "type": "string",
+          "filled_by": "viewer",
+          "description": "Membership / card number."
+        },
+        {
+          "name": "renewal_date",
+          "type": "string",
+          "filled_by": "viewer",
+          "description": "ISO date of next renewal."
+        },
+        {
+          "name": "days_remaining",
+          "type": "int",
+          "filled_by": "viewer",
+          "description": "Days until renewal."
+        },
+        {
+          "name": "progress",
+          "type": "double",
+          "filled_by": "viewer",
+          "description": "Renewal progress, 0..1."
+        },
+        {
+          "name": "renew_label",
+          "type": "string",
+          "filled_by": "app",
+          "description": "Renew button label. App-owned chrome."
+        },
+        {
+          "name": "renew_action",
+          "type": "action",
+          "filled_by": "admin",
+          "description": "Renew tap target."
+        }
+      ]
+    },
+    {
+      "tag": "marquee",
+      "label": "Marquee",
+      "surface": "home",
+      "data_mode": "data",
+      "min_app_version": "1.0.4",
+      "schema_version": 1,
+      "description": "Scrolling single-line ticker for short notices.",
+      "schema": [
+        {
+          "name": "background_hex",
+          "type": "hex_color",
+          "filled_by": "admin",
+          "default": "#C8102E",
+          "description": "Ticker background (#RRGGBB)."
+        },
+        {
+          "name": "text_hex",
+          "type": "hex_color",
+          "filled_by": "admin",
+          "default": "#FFFFFF",
+          "description": "Ticker text colour (#RRGGBB)."
+        },
+        {
+          "name": "items",
+          "type": "list",
+          "required": true,
+          "filled_by": "admin",
+          "description": "The ticker messages, in order.",
+          "item": {
+            "type": "object",
+            "filled_by": "admin",
+            "fields": [
+              {
+                "name": "text",
+                "type": "string",
+                "required": true,
+                "filled_by": "admin",
+                "description": "Message text (falls back to \"title\")."
+              },
+              {
+                "name": "action",
+                "type": "action",
+                "filled_by": "admin",
+                "description": "Tap target."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "route",
+      "description": "Navigate to a router path (GoRouter context.push). `target` is the path string."
+    },
+    {
+      "type": "switch_tab",
+      "description": "Select a bottom-nav tab by id. `target` is one of the nav ids.",
+      "targets": [
+        "home",
+        "training",
+        "business",
+        "about",
+        "connect",
+        "membership",
+        "events",
+        "loans",
+        "you",
+        "activities"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "id": "event"
+    },
+    {
+      "id": "events"
+    },
+    {
+      "id": "groups"
+    },
+    {
+      "id": "members"
+    },
+    {
+      "id": "people"
+    },
+    {
+      "id": "near_me"
+    },
+    {
+      "id": "nearby"
+    },
+    {
+      "id": "photo_library"
+    },
+    {
+      "id": "media"
+    },
+    {
+      "id": "download"
+    },
+    {
+      "id": "downloads"
+    },
+    {
+      "id": "support_agent"
+    },
+    {
+      "id": "support"
+    },
+    {
+      "id": "store"
+    },
+    {
+      "id": "business"
+    },
+    {
+      "id": "school"
+    },
+    {
+      "id": "training"
+    },
+    {
+      "id": "business_center"
+    },
+    {
+      "id": "professional"
+    },
+    {
+      "id": "medical_services"
+    },
+    {
+      "id": "medicine"
+    },
+    {
+      "id": "campaign"
+    },
+    {
+      "id": "recall"
+    },
+    {
+      "id": "gavel"
+    },
+    {
+      "id": "adr"
+    },
+    {
+      "id": "autorenew"
+    },
+    {
+      "id": "renewals"
+    },
+    {
+      "id": "account_balance"
+    },
+    {
+      "id": "loans"
+    },
+    {
+      "id": "savings"
+    },
+    {
+      "id": "corporate"
+    },
+    {
+      "id": "about"
+    }
+  ],
+  "catalogs": {}
+}

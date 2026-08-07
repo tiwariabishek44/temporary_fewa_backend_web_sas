@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Superadmin · Tenant · Menu tab</title>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#11141b; --panel-2:#161a23; --line:#232936;
+    --txt:#e7ebf3; --muted:#8b93a7; --muted-2:#5d6577;
+    --accent:#6366f1;                         /* superadmin brand-primary */
+    --t-brand:#2e4f7e; --t-accent:#de2228; --t-topbar:#21385c; --t-ink:#1f2937;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 120px}
+  .crumbs{font-size:12px;color:var(--muted-2);margin-bottom:18px}
+  .crumbs b{color:var(--muted)}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .tab{padding:9px 13px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent}
+  .tab.active{color:var(--txt);border-bottom-color:var(--accent);font-weight:600}
+
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:24px}
+  .intro h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .intro p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+
+  .stack{display:flex;flex-direction:column;gap:26px}
+
+  /* ---- variant block: NAME separator + clickable preview ---- */
+  .variant{cursor:pointer}
+  .vhead{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .vname{font-size:15px;font-weight:700;color:var(--txt)}
+  .current{font-size:11px;color:var(--muted-2);display:inline-flex;align-items:center;gap:5px}
+  .current::before{content:"";width:7px;height:7px;border-radius:50%;background:#3fb950}
+  .picked{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .15s}
+  .variant.selected .picked{opacity:1}
+
+  .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+  .variant:hover .frame{border-color:#33405a}
+  .variant.selected .frame{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--accent),transparent 80%)}
+
+  /* rendered public navbar (white = real site bg) */
+  .site{background:#fff;color:var(--t-ink)}
+  .topbar{background:var(--t-topbar);color:#dbe4f3;font-size:12px}
+  .topbar .row{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:7px 22px}
+  .topbar a{color:#dbe4f3;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .topbar .sp{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .soc{display:inline-flex;gap:8px}
+  .soc i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:10px;font-style:normal}
+  .lang{border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:1px 7px;font-size:11px}
+
+  .logo{display:inline-flex;align-items:center;gap:10px}
+  .logo .mark{width:38px;height:38px;border-radius:50%;background:var(--t-brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid var(--t-accent)}
+  .logo .nm{font-weight:800;color:var(--t-brand);font-size:16px;line-height:1.05}
+  .logo .nm small{display:block;font-weight:500;color:#6b7280;font-size:10px;letter-spacing:.04em}
+
+  .nav a{color:#374151;text-decoration:none;font-size:13.5px;font-weight:600}
+  .nav a.active{color:var(--t-brand)}
+  .nav a .caret{font-size:10px;color:#9ca3af}
+  .btn-login{background:var(--t-brand);color:#fff;border-radius:7px;padding:8px 15px;font-size:13px;font-weight:600}
+
+  .v-classic .bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;padding:14px 22px}
+  .v-classic .nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+  .v-classic .nav .extra{display:flex;align-items:center;gap:14px;margin-left:8px}
+
+  .v-centered .bar{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:11px;padding:15px 22px}
+  .v-centered .nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+
+  .v-compact .bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:9px 22px}
+  .v-compact .logo .mark{width:30px;height:30px;font-size:11px}
+  .v-compact .logo .nm{font-size:14px}.v-compact .logo .nm small{display:none}
+  .v-compact .nav{display:flex;align-items:center;gap:16px;margin-left:6px}
+  .v-compact .nav a{font-size:12.5px}
+  .v-compact .topbar .row{padding:5px 22px}
+  .v-compact .extra{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+  /* ---- single apply bar (sticky at bottom of section) ---- */
+  .applybar{position:sticky;bottom:18px;margin-top:30px;display:flex;align-items:center;gap:16px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;
+    box-shadow:0 10px 30px -12px #000}
+  .applybar .lbl{font-size:13px;color:var(--muted)}
+  .applybar .lbl b{color:var(--txt)}
+  .applybar .act{margin-left:auto}
+  .apply{appearance:none;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;
+    border-radius:9px;padding:10px 22px;font-size:14px;font-weight:700}
+  .apply[disabled]{opacity:.45;cursor:default}
+  .apply:not([disabled]):hover{filter:brightness(1.08)}
+
+  .note{margin-top:22px;font-size:12px;color:var(--muted-2);text-align:center}
+  .note code{color:var(--muted);background:var(--panel);padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="crumbs">Superadmin&nbsp; ›&nbsp; Tenants&nbsp; ›&nbsp; <b>NCDA</b></div>
+
+  <div class="tabs">
+    <span class="tab">Overview</span><span class="tab">Subscription</span><span class="tab">Modules</span>
+    <span class="tab">Domains</span><span class="tab">Theme</span><span class="tab active">Menu</span>
+    <span class="tab">Mobile UI</span><span class="tab">Settings</span>
+  </div>
+
+  <div class="intro">
+    <h3>Public Navbar</h3>
+    <p>Each style is a live render of this tenant's actual public navbar — logo, brand colours and real menu items. Click a style to select it, then Apply.</p>
+  </div>
+
+  <div class="stack" id="stack">
+
+    <!-- CLASSIC (currently applied + selected by default) -->
+    <div class="variant selected" data-name="Classic" data-current="1">
+      <div class="vhead"><span class="vname">Classic</span><span class="current">Current</span><span class="picked">Selected</span></div>
+      <div class="frame"><div class="site v-classic">
+        <div class="topbar"><div class="row">
+          <a>📞 01-5550123</a><a>✉ info@ncda.org.np</a>
+          <span class="sp"><span class="lang">EN / ने</span><span class="soc"><i>f</i><i>◎</i><i>▶</i></span></span>
+        </div></div>
+        <div class="bar">
+          <span class="logo"><span class="mark">NCDA</span><span class="nm">NCDA<small>Nepal Chemists &amp; Druggists</small></span></span>
+          <nav class="nav">
+            <a class="active">Home</a><a>News</a><a>Members</a><a>Events</a><a>Business Directory</a><a>More <span class="caret">▾</span></a>
+            <span class="extra"><span class="lang" style="border-color:#d1d5db;color:#374151">EN/ने</span><span class="btn-login">Login</span></span>
+          </nav>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- CENTERED -->
+    <div class="variant" data-name="Centered">
+      <div class="vhead"><span class="vname">Centered</span><span class="picked">Selected</span></div>
+      <div class="frame"><div class="site v-centered">
+        <div class="topbar"><div class="row">
+          <a>📞 01-5550123</a><a>✉ info@ncda.org.np</a>
+          <span class="sp"><span class="lang">EN / ने</span><span class="soc"><i>f</i><i>◎</i><i>▶</i></span></span>
+        </div></div>
+        <div class="bar">
+          <span class="logo"><span class="mark">NCDA</span><span class="nm" style="text-align:center">NCDA<small>Nepal Chemists &amp; Druggists</small></span></span>
+          <nav class="nav">
+            <a class="active">Home</a><a>News</a><a>Members</a><a>Events</a><a>Business Directory</a><a>Professionals</a><a>More <span class="caret">▾</span></a>
+          </nav>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- COMPACT -->
+    <div class="variant" data-name="Compact">
+      <div class="vhead"><span class="vname">Compact</span><span class="picked">Selected</span></div>
+      <div class="frame"><div class="site v-compact">
+        <div class="topbar"><div class="row">
+          <a>📞 01-5550123</a><a>✉ info@ncda.org.np</a>
+          <span class="sp"><span class="soc"><i>f</i><i>◎</i><i>▶</i></span></span>
+        </div></div>
+        <div class="bar">
+          <span class="logo"><span class="mark">NCDA</span><span class="nm">NCDA</span></span>
+          <nav class="nav">
+            <a class="active">Home</a><a>News</a><a>Members</a><a>Events</a><a>Business Directory</a><a>More <span class="caret">▾</span></a>
+          </nav>
+          <span class="extra"><span class="lang" style="border-color:#d1d5db;color:#374151">EN/ने</span><span class="btn-login">Login</span></span>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="applybar">
+    <span class="lbl">Selected: <b id="sel">Classic</b> <span id="hint">— already applied</span></span>
+    <span class="act"><button class="apply" id="applyBtn" disabled>Apply</button></span>
+  </div>
+
+  <p class="note">Mockup — click a style to highlight it; one <b>Apply</b> button commits the highlighted style to the tenant's public site (<code>theme.navbar_variant</code>).</p>
+
+</div>
+
+<script>
+  var current = "Classic";                       // the tenant's applied variant
+  var selected = "Classic";
+  var sel = document.getElementById('sel');
+  var hint = document.getElementById('hint');
+  var btn = document.getElementById('applyBtn');
+
+  function refresh(){
+    sel.textContent = selected;
+    if (selected === current){ hint.textContent = "— already applied"; btn.disabled = true; }
+    else { hint.textContent = "— not yet applied"; btn.disabled = false; }
+  }
+  document.querySelectorAll('.variant').forEach(function(v){
+    v.addEventListener('click', function(){
+      document.querySelectorAll('.variant').forEach(function(x){ x.classList.remove('selected'); });
+      v.classList.add('selected');
+      selected = v.getAttribute('data-name');
+      refresh();
+    });
+  });
+  btn.addEventListener('click', function(){
+    current = selected;
+    // move the "Current" marker to the applied variant
+    document.querySelectorAll('.variant').forEach(function(x){
+      var head = x.querySelector('.vhead');
+      var cur = head.querySelector('.current');
+      if (x.getAttribute('data-name') === current){
+        if(!cur){ cur = document.createElement('span'); cur.className='current'; cur.textContent='Current';
+          head.insertBefore(cur, head.querySelector('.picked')); }
+      } else if (cur){ cur.remove(); }
+    });
+    refresh();
+  });
+  refresh();
+</script>
+</body>
+</html>

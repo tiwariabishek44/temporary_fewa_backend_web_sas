@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+{{fonts_style}}
+  <!-- C1 back: solid primary, logo center, verification QR, property line -->
+
+  <!-- Background -->
+  <rect width="1012" height="638" fill="{{primary}}"/>
+
+  <!-- Decorative top band -->
+  <rect x="0" y="0" width="1012" height="12" fill="rgba(0,0,0,0.25)"/>
+
+  <!-- Decorative bottom band -->
+  <rect x="0" y="626" width="1012" height="12" fill="rgba(0,0,0,0.25)"/>
+
+  <!-- Left accent bar -->
+  <rect x="0" y="0" width="12" height="638" fill="rgba(0,0,0,0.25)"/>
+
+  <!-- Right accent bar -->
+  <rect x="1000" y="0" width="12" height="638" fill="rgba(0,0,0,0.25)"/>
+
+  <!-- Logo centered -->
+  <image data-field="logo" x="432" y="130" width="148" height="148" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- Property line -->
+  <text x="506" y="322" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="18" fill="{{secondary}}" text-anchor="middle" font-weight="600" opacity="0.9">PROPERTY OF THE ORGANIZATION</text>
+
+  <!-- Instruction text -->
+  <text x="506" y="360" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="15" fill="{{secondary}}" text-anchor="middle" opacity="0.7">If found, please return to the nearest branch office.</text>
+
+  <!-- Divider -->
+  <line x1="200" y1="388" x2="812" y2="388" stroke="{{secondary}}" stroke-width="1" opacity="0.35"/>
+
+  <!-- Verification label — QR only. The printed verification URL that used to sit
+       under this label was removed (unreadable at card scale, stale on a domain
+       change, never typed). The lower stack (property → instruction → divider →
+       caption → QR) is lifted to reclaim the freed height, so the QR now clears
+       the bottom band instead of crowding it. The QR is also squared up — it was
+       drawn into a 160x110 box, letterboxing the square QR bitmap — and gains a
+       white plate + quiet zone so it reads against the dark primary field. -->
+  <text x="506" y="424" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="{{secondary}}" text-anchor="middle" opacity="0.65">SCAN TO VERIFY MEMBERSHIP</text>
+
+  <!-- QR bottom center, on a white plate (quiet zone) -->
+  <rect x="426" y="436" width="160" height="160" rx="6" fill="#FFFFFF"/>
+  <image data-field="qr" x="436" y="446" width="140" height="140" href="{{qr}}"/>
+</svg>

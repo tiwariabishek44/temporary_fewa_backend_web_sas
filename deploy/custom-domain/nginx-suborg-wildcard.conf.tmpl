@@ -1,0 +1,85 @@
+# =============================================================================
+# Host nginx vhost TEMPLATE for a per-tenant SUB-ORG WILDCARD host
+# (Phase E: docs/superpowers/plans/2026-07-06-suborgs-phaseE-wildcard-tls.md §3.4).
+#
+# Rendered by deploy/custom-domain/provision-suborg-wildcard-tls.sh, which
+# replaces the literal token __TENANT__ with the tenant slug and writes the
+# result to
+#   /etc/nginx/sites-available/suborg-<tenant>.conf
+# then symlinks it into /etc/nginx/sites-enabled/.
+#
+# Covers *.{tenant}.{app.domain} — every nested sub-org host under this one
+# tenant (e.g. ktm.acme.fewaoms.com, jp.acme.fewaoms.com) — via the per-tenant
+# wildcard cert issued by acme.sh DNS-01 (Cloudflare). It sits on the SAME
+# host as the general *.fewaoms.com vhost (fewaoms.conf) and the per-domain
+# custom-domain vhosts (nginx-custom-domain.conf.tmpl), and proxies to the
+# very same docker app at 127.0.0.1:8094 with the same headers/timeouts. The
+# container's own nginx (docker/nginx/site.conf) still handles
+# /tenancy/assets, /build, /storage, /files, /livewire and the PHP front
+# controller — this host vhost only terminates TLS for the nested wildcard
+# and forwards the request with the original Host header intact (tenancy +
+# IdentifySubOrg resolve the tenant/sub-org from the nested Host).
+#
+# Wildcard scope (X.509 leftmost-single-label): *.__TENANT__.<app.domain>
+# can NEVER match __TENANT__.<app.domain> itself (that stays on the general
+# *.<app.domain> block) nor any other tenant's hosts — so this block cannot
+# shadow the tenant's own top-level host or another tenant's hosts. nginx's
+# server_name matcher picks this block over the general wildcard for any
+# *.__TENANT__.<app.domain> request because it is the more specific match.
+#
+# No :80 block here on purpose: DNS-01 needs no HTTP challenge to serve, and
+# the existing default :80 catch-all (acme-challenge.conf, 301 to https)
+# already redirects nested hosts. See docs/50-ops/custom-domains.md.
+#
+# ROOT: this file is written under /etc/nginx (root-owned) via the operator
+# -enabled sudoers path; see docs/50-ops/custom-domains.md.
+# =============================================================================
+
+# ---- HTTPS :443 — terminate TLS, reverse-proxy to the docker app -------------
+server {
+    # HTTP/2 via the `listen ... http2` parameter form (nginx < 1.25.1). The
+    # standalone `http2 on;` directive only exists in nginx >= 1.25.1; this
+    # host runs nginx 1.24.0, which rejects it ("unknown directive http2").
+    # This form matches the live custom-domain / fewaoms.com vhosts.
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name *.__TENANT__.fewaoms.com;
+
+    # Per-tenant wildcard certificate, installed by acme.sh --install-cert in
+    # provision-suborg-wildcard-tls.sh. Paths are fixed by the script.
+    ssl_certificate     /etc/ssl/fewaoms-suborgs/__TENANT__.fewaoms.com.pem;
+    ssl_certificate_key /etc/ssl/fewaoms-suborgs/__TENANT__.fewaoms.com.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    server_tokens off;
+    client_max_body_size 100M;
+
+    # Security headers — parity with fewaoms.conf / nginx-custom-domain.conf.tmpl.
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:8094;
+
+        # Preserve the original (nested) Host so Laravel/tenancy + IdentifySubOrg
+        # resolve the right tenant AND sub-org from it.
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host  $host;
+
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 60s;
+        proxy_send_timeout    300s;
+        proxy_read_timeout    300s;
+    }
+}

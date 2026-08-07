@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="26"/></clipPath>
+    <clipPath id="photoClip"><circle cx="319" cy="405" r="88"/></clipPath>
+    <radialGradient id="bandGlow" cx="80%" cy="-10%" r="120%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Noto Sans', 'Noto Sans Devanagari', Arial, sans-serif; }
+      .k { fill: #6a7482; font-size: 20px; }
+      .v { fill: #10151c; font-size: 21px; font-weight: 700; }
+    ]]></style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- white body -->
+    <rect width="638" height="1012" fill="#ffffff"/>
+
+    <!-- ===== header band (40%) with gentle symmetric wave bottom ===== -->
+    <path d="M0,0 H638 V356 C532,356 421,399 319,399 C217,399 106,356 0,356 Z" fill="{{primary}}"/>
+    <path d="M0,0 H638 V356 C532,356 421,399 319,399 C217,399 106,356 0,356 Z" fill="url(#bandGlow)"/>
+    <!-- white echo stroke just above the wave -->
+    <path d="M0,337 C106,337 217,380 319,380 C421,380 532,337 638,337" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="5"/>
+
+    <!-- logo — drawn straight onto the header band.
+         There used to be a white rounded-square plate behind it
+         (<rect x=285 y=44 width=68 height=68 rx=19 fill=#ffffff/>). It read as an
+         ugly white sticker around every tenant's emblem, so it is gone: the logo
+         now sits on the band with its own transparency intact. The slot is
+         unchanged (56x56 @ 291,50) and preserveAspectRatio keeps a non-square
+         emblem inside it. -->
+    <image x="291" y="50" width="56" height="56" href="{{logo}}" xlink:href="{{logo}}" preserveAspectRatio="xMidYMid meet"/>
+
+    <!-- org name + tagline.
+         font-size is resolved server-side (App\Services\IdCards\TextFitter, boxes in
+         config/id-cards.php presets.vertical-standard.text_fit) so a long org name
+         shrinks to fit the 534-unit box instead of running off the card and being
+         clipped. Names that already fit still render at the design's 30/16. -->
+    <text x="319" y="152" text-anchor="middle" fill="#ffffff" font-size="{{org_name_size}}" font-weight="800" letter-spacing="1.5" style="text-transform:uppercase;">{{org_name}}</text>
+    <text x="319" y="182" text-anchor="middle" fill="rgba(255,255,255,.70)" font-size="{{org_tagline_size}}" font-weight="600" letter-spacing="4">{{org_tagline}}</text>
+
+    <!-- photo: circle centred on the band bottom line (wave bisects it) -->
+    <circle cx="319" cy="405" r="96" fill="#dfe4ec"/>
+    <circle cx="319" cy="405" r="96" fill="none" stroke="#ffffff" stroke-width="8"/>
+    <image x="223" y="309" width="192" height="192" href="{{photo}}" xlink:href="{{photo}}" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice"/>
+
+    <!-- full name + membership type (plain text) -->
+    <text x="319" y="548" text-anchor="middle" fill="#10151c" font-size="38" font-weight="800">{{name}}</text>
+    <text x="319" y="578" text-anchor="middle" fill="#6a7482" font-size="21" font-weight="600" letter-spacing="0.5" style="text-transform:uppercase;">{{membership_type}}</text>
+
+    <!-- detail rows -->
+    <text class="k" x="52" y="628">Member ID</text><text class="k" x="205" y="628">:</text><text class="v" x="222" y="628">{{member_code}}</text>
+    <text class="k" x="52" y="668">Phone</text><text class="k" x="205" y="668">:</text><text class="v" x="222" y="668">{{phone}}</text>
+    <text class="k" x="52" y="708">Email</text><text class="k" x="205" y="708">:</text><text class="v" x="222" y="708">{{email}}</text>
+    <text class="k" x="52" y="748">Province</text><text class="k" x="205" y="748">:</text><text class="v" x="222" y="748">{{province}}</text>
+
+    <!-- hairline divider -->
+    <line x1="52" y1="772" x2="586" y2="772" stroke="#e8ebf0" stroke-width="2"/>
+
+    <text class="k" x="52" y="808">Issued</text><text class="k" x="205" y="808">:</text><text class="v" x="222" y="808">{{issued}}</text>
+    <text class="k" x="52" y="848">Valid thru</text><text class="k" x="205" y="848">:</text><text class="v" x="222" y="848">{{validity}}</text>
+
+    <!-- two-colour diagonal-slice footer bar (equal height ~54px) -->
+    <rect x="0" y="958" width="638" height="54" fill="{{primary}}"/>
+    <polygon points="359,958 638,958 638,1012 306,1012" fill="{{secondary}}"/>
+  </g>
+</svg>

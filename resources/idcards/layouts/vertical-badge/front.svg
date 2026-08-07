@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <!-- C2: vertical-badge — conference badge, round photo, large name, QR bottom -->
+
+  <defs>
+    <!-- Round clip for photo -->
+    <clipPath id="photoClip">
+      <circle cx="319" cy="390" r="140"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background: primary top band + white lower section -->
+  <rect width="638" height="1012" fill="{{primary}}"/>
+  <rect x="0" y="320" width="638" height="692" fill="#FFFFFF"/>
+
+  <!-- Top lanyard notch decorative bar -->
+  <rect x="259" y="0" width="120" height="28" rx="0" fill="rgba(0,0,0,0.3)"/>
+
+  <!-- Logo at top center -->
+  <image data-field="logo" x="259" y="44" width="120" height="120" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- MEMBER badge text -->
+  <text x="319" y="198" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="18" fill="{{secondary}}" text-anchor="middle" font-weight="700" letter-spacing="4">MEMBER</text>
+
+  <!-- Decorative horizontal rule below MEMBER -->
+  <line x1="199" y1="212" x2="439" y2="212" stroke="{{secondary}}" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Round photo (clipped circle) -->
+  <image data-field="photo" x="179" y="250" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" href="{{photo}}"/>
+
+  <!-- Circle border around photo -->
+  <circle cx="319" cy="390" r="140" fill="none" stroke="{{primary}}" stroke-width="5"/>
+  <circle cx="319" cy="390" r="145" fill="none" stroke="{{primary}}" stroke-width="2" opacity="0.3"/>
+
+  <!-- Name (large, prominent) -->
+  <text data-field="name" x="319" y="578" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="46" fill="#1A1A2E" text-anchor="middle" font-weight="700">{{name}}</text>
+
+  <!-- Thin rule under name -->
+  <line x1="120" y1="600" x2="518" y2="600" stroke="{{primary}}" stroke-width="2" opacity="0.3"/>
+
+  <!-- Member code -->
+  <text x="319" y="648" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="#666666" text-anchor="middle" letter-spacing="1">MEMBER ID</text>
+  <text data-field="member_code" x="319" y="684" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="34" fill="{{primary}}" text-anchor="middle" font-weight="700" letter-spacing="2">{{member_code}}</text>
+
+  <!-- Phone -->
+  <text x="319" y="730" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="22" fill="#444444" text-anchor="middle">{{phone}}</text>
+
+  <!-- Validity row -->
+  <text x="220" y="776" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="#888888" text-anchor="middle">VALID UNTIL</text>
+  <text data-field="validity" x="220" y="804" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="22" fill="#1A1A2E" text-anchor="middle" font-weight="600">{{validity}}</text>
+
+  <!-- Divider vertical between phone/validity -->
+  <line x1="319" y1="760" x2="319" y2="815" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- Address -->
+  <text x="420" y="776" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="#888888" text-anchor="middle">ADDRESS</text>
+  <text data-field="address" x="420" y="804" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="18" fill="#333333" text-anchor="middle">{{address}}</text>
+
+  <!-- QR code at bottom center -->
+  <image data-field="qr" x="239" y="840" width="160" height="160" href="{{qr}}"/>
+
+  <!-- Scan label -->
+  <text x="319" y="1014" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="#888888" text-anchor="middle">Scan to verify</text>
+</svg>

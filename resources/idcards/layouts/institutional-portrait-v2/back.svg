@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="22"/></clipPath>
+
+    <radialGradient id="paperTint" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.52" stop-color="{{primary}}" stop-opacity="0"/>
+      <stop offset="1" stop-color="{{primary}}" stop-opacity="0.09"/>
+    </radialGradient>
+
+    <pattern id="guilloche" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0,26 L26,0 M-6.5,6.5 L6.5,-6.5 M19.5,32.5 L32.5,19.5" fill="none" stroke="{{primary}}" stroke-width="0.7" opacity="0.05"/>
+      <path d="M0,0 L26,26 M-6.5,19.5 L6.5,32.5 M19.5,-6.5 L32.5,6.5" fill="none" stroke="{{primary}}" stroke-width="0.6" opacity="0.035"/>
+    </pattern>
+
+    <linearGradient id="navyDepth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.30"/>
+    </linearGradient>
+
+    <linearGradient id="goldSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+
+    <!-- ===== paper body + security background ===== -->
+    <rect width="638" height="1012" fill="#FFFFFF"/>
+    <rect width="638" height="1012" fill="url(#guilloche)"/>
+    <rect width="638" height="1012" fill="url(#paperTint)"/>
+
+    <!-- ===== centred emblem watermark ===== -->
+    <image x="119" y="326" width="400" height="400" opacity="0.07" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== curved navy header ===== -->
+    <path id="hdrPath" d="M0,0 H638 V168 Q319,232 0,168 Z" fill="{{primary}}"/>
+    <clipPath id="hdrClip"><use xlink:href="#hdrPath"/></clipPath>
+    <g clip-path="url(#hdrClip)">
+      <path d="M0,0 H638 V168 Q319,232 0,168 Z" fill="url(#navyDepth)"/>
+    </g>
+
+    <!-- ===== full-width gold band tapering to sharp points ===== -->
+    <path d="M0,150 Q319,170 638,150 Q319,226 0,150 Z" fill="{{secondary}}"/>
+    <path d="M0,150 Q319,170 638,150 Q319,226 0,150 Z" fill="url(#goldSheen)"/>
+    <path d="M0,150 Q319,170 638,150" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.55"/>
+
+    <!-- ===== emblem (left) =====
+         Same as the front: the white plate circle and the gold ring (the "bg around
+         the logo") are removed so a transparent emblem sits straight on the navy, but
+         the circular CLIP is kept so an opaque-square raster (e.g. NCDA's seal on a
+         black square) crops to a clean disc instead of a hard-cornered square. Slot
+         unchanged (86x86 @ 37,51); clip circle matches the emblem centre/size. -->
+    <clipPath id="embClip"><circle cx="80" cy="94" r="43"/></clipPath>
+    <image x="37" y="51" width="86" height="86" clip-path="url(#embClip)" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== organisation identity =====
+         Shrink-to-fit sizes (TextFitter). The back draws the same strings at a smaller
+         base than the front, so it has its own `_back` fit specs in config/id-cards.php
+         rather than reusing the front's tokens. -->
+    <text x="378" y="86" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="{{org_name_ne_back_size}}" fill="#FFFFFF" text-anchor="middle">{{org_name_ne}}</text>
+    <text x="378" y="118" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="{{org_name_back_size}}" letter-spacing="0.4" fill="{{secondary}}" text-anchor="middle">{{org_name}}</text>
+
+    <!-- ===== verification QR chip =====
+         The QR is the ONLY verification affordance on the back — the printed
+         verification-URL text that used to sit under this caption (and again
+         under the return address) was removed: a long signed URL is unreadable at
+         card scale, ages badly if the tenant's domain changes, and nobody types
+         it. The chip absorbs the freed height so the composition stays balanced. -->
+    <rect x="184" y="210" width="270" height="270" rx="10" fill="#FFFFFF" stroke="{{primary}}" stroke-width="1.6" stroke-opacity="0.3"/>
+    <image x="200" y="226" width="238" height="238" preserveAspectRatio="xMidYMid meet" xlink:href="{{qr}}"/>
+
+    <!-- ===== scan-to-verify caption ===== -->
+    <text x="319" y="516" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="20" fill="{{primary}}" text-anchor="middle">प्रमाणिकरणका लागि स्क्यान गर्नुहोस्</text>
+    <text x="319" y="546" font-family="Noto Sans Devanagari, sans-serif" font-size="17" fill="#1A1A1A" text-anchor="middle">सदस्य नं: {{member_code}}</text>
+
+    <!-- ===== rules ===== -->
+    <rect x="40" y="596" width="196" height="30" rx="4" fill="{{primary}}"/>
+    <text x="52" y="617" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="17" fill="#FFFFFF">नियम तथा सर्तहरू</text>
+    <g font-family="Noto Sans Devanagari, sans-serif" font-size="16" fill="#1A1A1A">
+      <text x="46" y="652">१. यो परिचय-पत्र संस्थाको सम्पत्ति हो।</text>
+      <text x="46" y="680">२. यो पत्र अन्य व्यक्तिलाई हस्तान्तरण गर्न पाइने छैन।</text>
+      <text x="46" y="708">३. म्याद समाप्त भएपछि नवीकरण गर्नु अनिवार्य छ।</text>
+      <text x="46" y="736">४. दुरुपयोग भएमा कानुनबमोजिम कारबाही हुनेछ।</text>
+    </g>
+
+    <!-- ===== return-if-found address ===== -->
+    <rect x="40" y="772" width="266" height="30" rx="4" fill="{{primary}}"/>
+    <text x="52" y="793" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="17" fill="#FFFFFF">हराएमा फिर्ता गर्ने ठेगाना</text>
+    <text x="46" y="828" font-family="Noto Sans Devanagari, sans-serif" font-size="16" fill="#1A1A1A">{{org_name_ne}} — केन्द्रीय कार्यालय</text>
+
+    <!-- ===== usage + authorised signature =====
+         "अधिकृत हस्ताक्षर" (Authorised/Official Signature) intentionally reuses
+         the president-signature image — the SAME one shown on the front under
+         "प्रमाणित गर्ने" — rather than a separately-uploaded secretary signature.
+         One signature, shown in both places, is a platform-wide layout choice
+         (see the <image> tag's href below), not per-tenant data: every tenant
+         on institutional-portrait-v2 gets it automatically. The secretary-
+         signature upload itself is untouched (still used by the legacy
+         institutional-portrait layout's front.svg) — this preset simply no
+         longer draws it here.
+         DELIBERATELY do not spell out either token's {{curly-brace}} form in
+         this comment: Renderer::substitute() strtr()s the WHOLE file including
+         comments, so writing the secretary token literally here would silently
+         embed that tenant's actual (unused) secretary-signature image bytes
+         into the output — a data leak via a comment nobody draws, exactly the
+         class of bug the verification-URL removal was hardened against
+         (see LayoutSvgContractTest).
+         Image is doubled to 300x68 (was 150x34) — the SAME footprint the front
+         signature already uses, a deliberate cross-face consistency. Its right
+         (430+150=580 → 280+300=580) and bottom (874+34=908 → 840+68=908) edges
+         are held fixed, so the enlargement grows left/up into empty space
+         (clear of the return-address block above and "प्रयोग: सदस्यता परिचय" to
+         its left) rather than into the underline or footer bar. The underline
+         widens to match (x1 418→280) and the "अधिकृत हस्ताक्षर" label recentres
+         on the new line midpoint ((280+598)/2=439, was (418+598)/2=508). -->
+    <text x="40" y="928" font-family="Noto Sans Devanagari, sans-serif" font-size="15" fill="#1A1A1A">प्रयोग: सदस्यता परिचय</text>
+    <image x="280" y="840" width="300" height="68" preserveAspectRatio="xMidYMid meet" xlink:href="{{president_signature}}"/>
+    <line x1="280" y1="914" x2="598" y2="914" stroke="{{primary}}" stroke-width="1.2"/>
+    <text x="439" y="936" font-family="Noto Sans Devanagari, sans-serif" font-weight="bold" font-size="15" fill="{{primary}}" text-anchor="middle">अधिकृत हस्ताक्षर</text>
+
+    <!-- ===== two-tone footer bar ===== -->
+    <rect x="0" y="982" width="638" height="30" fill="{{primary}}"/>
+    <rect x="0" y="982" width="638" height="8" fill="{{secondary}}"/>
+    <rect x="0" y="982" width="638" height="2.4" fill="#FFFFFF" opacity="0.5"/>
+
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+/* resources/js/reader/book-reader.css
+ * Styles for the book-style page-flip reader. Kept minimal and self-contained so it
+ * works on public pages (no Tailwind utility coupling, no Alpine). The plain fallback
+ * is what renders server-side; the book stage is revealed only after JS upgrades it.
+ */
+
+.book-reader {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Controls row — hidden in markup, revealed by JS after a successful upgrade. */
+.book-reader__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.book-reader__controls button {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0;
+}
+
+.book-reader__controls button:hover,
+.book-reader__controls button:focus-visible {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.book-reader__controls button[aria-pressed='true'] {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Book stage — StPageFlip mounts here. Centered; size driven by stretch sizing. */
+.book-reader__stage {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.book-reader__stage:empty {
+  /* No book mounted yet: collapse so it never adds blank space above the fallback. */
+  display: none;
+}
+
+/* A single page wrapper handed to loadFromHTML — must fill the page box the lib sizes. */
+.book-reader__page {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.book-reader__page-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Plain fallback — the server-rendered view; default-visible, hidden after upgrade. */
+.book-reader__fallback[hidden] {
+  display: none;
+}
+
+.book-reader__images {
+  display: block;
+}
+
+.book-reader__images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.book-reader__download {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  text-decoration: none;
+  color: inherit;
+}

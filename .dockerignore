@@ -1,0 +1,73 @@
+# Version control / IDE
+.git
+.gitignore
+.github
+.vscode
+.idea
+.fleet
+.zed
+.editorconfig
+.gitattributes
+
+# Local env (production env is mounted at runtime, never baked)
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+
+# Vendor / node — rebuilt in image stages
+vendor
+node_modules
+
+# Build outputs (Vite rebuilds in stage 2)
+public/build
+public/hot
+public/storage
+
+# Storage (mounted as a volume in production)
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/logs/*
+storage/app/public/*
+storage/app/private/*
+storage/tenant*
+storage/app.backup-*
+storage/*.key
+storage/pail
+bootstrap/cache/*
+
+# Tests / dev artefacts
+tests
+.phpunit.cache
+.phpunit.result.cache
+.phpactor.json
+phpunit.xml
+auth.json
+Homestead.json
+Homestead.yaml
+
+# Local docs / planning files (kept in repo, not in image)
+ai-work.log
+auto-build.log
+auto-build.sh
+plan.md
+progress.md
+remind.md
+README.md
+ARCHITECTURE.md
+architecture.md
+CLAUDE.md
+AGENTS.md
+docs
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Deploy scripts (only needed on host)
+deploy
+.run-count
+.remember

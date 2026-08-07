@@ -1,0 +1,833 @@
+@import 'tailwindcss';
+@import 'cropperjs/dist/cropper.css';
+@import './animations.css';
+
+/* Tailwind Typography — styles rich-text (`prose`) content: CMS news bodies,
+   compliance documents, etc. Tailwind v4 loads plugins via the @plugin directive. */
+@plugin '@tailwindcss/typography';
+
+/* Hide scrollbar but keep scrolling */
+html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Nepali (Devanagari) UI font. Latin "Open Sans" loads from fonts.bunny.net
+   in the layout <head>; it has no Devanagari glyphs, so Nepali text would
+   otherwise fall back to a system font and render broken. Referencing the
+   ttf here lets Vite bundle and fingerprint it. Only Regular (400) and
+   Bold (700) ship — the browser synthesizes intermediate weights. */
+@font-face {
+    font-family: 'Noto Sans Devanagari';
+    src: url('../fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Noto Sans Devanagari';
+    src: url('../fonts/NotoSansDevanagari-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    /* Latin family stays first so Latin glyphs keep using Open Sans;
+       Devanagari glyphs fall through to Noto Sans Devanagari. */
+    --font-sans: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, 'Noto Sans Devanagari', sans-serif;
+    --font-display: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, 'Noto Sans Devanagari', sans-serif;
+
+    /* Default colors - can be overridden by theme middleware */
+    --color-brand-primary: var(--color-primary, #3B82F6);
+    --color-brand-primary-600: color-mix(in srgb, var(--color-primary, #3B82F6) 80%, black);
+    --color-brand-accent: var(--color-accent, #F59E0B);
+    --color-brand-secondary: var(--color-secondary, #10B981);
+    --color-surface: var(--color-surface, #F8FAFC);
+    --color-surface-alt: var(--color-background, #FFFFFF);
+    --color-surface-footer: color-mix(in srgb, var(--color-text, #1F2937) 95%, black);
+    --color-border: var(--color-border, #E2E8F0);
+    --color-text: var(--color-text, #1F2937);
+    --color-text-muted: var(--color-text_muted, #475569);
+    --color-status-success: var(--color-success, #10B981);
+    --color-status-warning: var(--color-warning, #F59E0B);
+    --color-status-danger: var(--color-danger, #EF4444);
+}
+
+@layer base {
+    body {
+        @apply bg-surface text-text antialiased;
+        font-family: var(--font-sans);
+    }
+
+    /* When the document is explicitly Nepali (<html lang="ne">), lead with
+       the Devanagari family so Nepali glyphs render correctly while Latin
+       characters still fall through to Open Sans. */
+    :lang(ne) body,
+    body:lang(ne) {
+        font-family: 'Noto Sans Devanagari', 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+}
+
+@layer components {
+    /* Buttons */
+    .btn,
+    .btn-primary,
+    .btn-outline,
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .btn {
+        @apply border border-transparent bg-transparent text-text hover:bg-brand-primary/5;
+    }
+
+    .btn-primary {
+        @apply bg-brand-primary text-white shadow-sm shadow-brand-primary/40 hover:bg-brand-primary-600 hover:shadow-md active:bg-brand-primary-600 active:shadow-none;
+    }
+
+    .btn-outline {
+        @apply border border-brand-primary bg-transparent text-brand-primary hover:bg-brand-primary/10 hover:text-brand-primary-600 active:bg-brand-primary/20 active:border-brand-primary-600;
+    }
+
+    .btn-ghost {
+        @apply border border-transparent bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/15 hover:text-brand-primary-600 active:bg-brand-primary/20;
+    }
+
+    .btn-secondary {
+        @apply border border-border bg-white text-text shadow-sm hover:bg-surface hover:border-text-muted active:bg-surface-alt active:shadow-none;
+    }
+
+    .btn-danger {
+        @apply bg-status-danger text-white shadow-sm shadow-status-danger/40 hover:bg-status-danger/90 hover:shadow-md active:bg-status-danger/80 active:shadow-none;
+    }
+
+    .btn-success {
+        @apply bg-status-success text-white shadow-sm shadow-status-success/40 hover:bg-status-success/90 hover:shadow-md active:bg-status-success/80 active:shadow-none;
+    }
+
+    .btn-warning {
+        @apply bg-status-warning text-white shadow-sm shadow-status-warning/40 hover:bg-status-warning/90 hover:shadow-md active:bg-status-warning/80 active:shadow-none;
+    }
+
+    .btn-link {
+        @apply inline-flex items-center gap-2 text-sm font-semibold text-brand-primary underline-offset-4 transition-colors duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white hover:underline active:text-brand-primary-600 disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    /* ───────────────── Public registration wizard ─────────────────
+       Shared form primitives for the multi-step public registration
+       wizard (resources/views/livewire/public/registration-wizard.blade.php).
+       Centralised here so the ~15 inputs/selects stay visually consistent
+       and the markup reads cleanly. Token-driven so every white-label
+       tenant inherits the same polished, on-brand controls. */
+    .wz-label {
+        @apply mb-1.5 block text-sm font-medium text-text;
+    }
+
+    .wz-help {
+        @apply mt-1.5 text-xs text-text-muted;
+    }
+
+    .wz-error {
+        @apply mt-1.5 text-xs font-medium text-status-danger;
+    }
+
+    /* Inputs mirror the login page controls (auth/login.blade.php):
+       rounded-lg, border-border, bg-surface, brand-primary focus ring at /40 —
+       so every wizard field is visually identical to the rest of the system. */
+    .wz-input {
+        @apply h-11 w-full rounded-lg border border-border bg-surface px-4 text-sm text-text transition-colors duration-150 placeholder:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40;
+    }
+
+    .wz-input--error {
+        @apply border-status-danger focus:border-status-danger focus:ring-status-danger/20;
+    }
+
+    /* Positive, tasteful valid-state affordance: a soft success tint on the
+       border + a trailing check (the check glyph is placed by the markup). Kept
+       token-driven so every white-label tenant inherits it. */
+    .wz-input--valid {
+        @apply border-status-success/60 focus:border-status-success focus:ring-status-success/20;
+    }
+
+    /* Native <select> reset: same height/border/focus as .wz-input, but with
+       the browser chevron removed (appearance-none) so a Phosphor caret can be
+       positioned over it. Extra right padding leaves room for that caret. */
+    .wz-select {
+        @apply h-11 w-full appearance-none rounded-lg border border-border bg-surface pl-4 pr-10 text-sm text-text transition-colors duration-150 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40;
+    }
+
+    /* Wizard action buttons use the shared .btn-primary / .btn btn-secondary
+       system classes (matching the login page), so no wizard-specific button
+       primitives are needed here. */
+
+    /* Pills & Badges */
+    .pill {
+        @apply inline-flex items-center gap-2 rounded-full bg-brand-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent;
+    }
+
+    .badge-primary {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-brand-primary/10 px-3 py-1 text-xs font-bold text-brand-primary;
+    }
+
+    .badge-secondary {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-brand-secondary/10 px-3 py-1 text-xs font-bold text-brand-secondary;
+    }
+
+    .badge-accent {
+        @apply inline-flex items-center gap-1.5 rounded-full bg-brand-accent/10 px-3 py-1 text-xs font-bold text-brand-accent;
+    }
+
+    /* Cards */
+    .card {
+        @apply overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-300;
+    }
+
+    .card-hover {
+        @apply overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-primary/5;
+    }
+
+    .card-featured {
+        @apply overflow-hidden rounded-xl border border-brand-primary/20 bg-white shadow-md shadow-brand-primary/10 transition-[box-shadow,border-color] duration-300;
+    }
+
+    .card-gradient {
+        @apply relative overflow-hidden rounded-xl shadow-md transition-all duration-300;
+        border: 1px solid color-mix(in srgb, var(--color-brand-primary) 20%, transparent);
+        background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-brand-primary) 5%, transparent), white, color-mix(in srgb, var(--color-brand-secondary) 5%, transparent));
+    }
+
+    /* Hero Section */
+    .hero-gradient {
+        @apply relative overflow-hidden;
+        background: linear-gradient(to bottom right, var(--color-brand-primary), color-mix(in srgb, var(--color-brand-primary) 80%, black), var(--color-brand-secondary));
+    }
+
+    .hero-pattern::before {
+        content: '';
+        @apply absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjAzIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-100;
+    }
+
+    /* Section Headers */
+    .section-header {
+        @apply mb-10 text-center;
+    }
+
+    .section-title {
+        @apply font-display text-2xl font-bold text-text sm:text-3xl;
+    }
+
+    .section-subtitle {
+        @apply mt-3 text-base text-text-muted;
+    }
+
+    /* Decorative Chip */
+    .chip-primary {
+        @apply inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 backdrop-blur-sm;
+    }
+
+    .chip-accent {
+        @apply inline-flex items-center gap-2 rounded-full bg-brand-accent/10 px-4 py-2;
+    }
+
+    /* Mobile bottom navigation */
+    .mobile-bottom-nav {
+        @apply fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 backdrop-blur;
+        padding-top: 0.7rem;
+        padding-bottom: calc(env(safe-area-inset-bottom) + 0.6rem);
+        box-shadow: 0 -8px 24px -12px rgba(15, 23, 42, 0.25);
+        touch-action: manipulation;
+    }
+
+    /* Five equal-width flat tabs. Every item is flex:1 so spacing is even across
+       the bar regardless of how many tabs the tenant has enabled. Home is a
+       normal tab — no fixed centre slot, no raised/floating button.
+       `min-w-0` is load-bearing: without it flex items default to
+       min-width:auto and the longer labels (MEMBERS/PAYMENTS) refuse to
+       shrink, stealing width from the shorter tabs and pushing the centre
+       Home tab off-centre. With min-w-0 every tab is exactly equal so Home
+       (the middle tab) lands dead-centre. */
+    .mobile-bottom-nav__items {
+        @apply flex w-full items-stretch;
+    }
+
+    .mobile-bottom-nav__item {
+        @apply flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold uppercase leading-tight transition-colors duration-200;
+        color: var(--color-text_muted);
+    }
+
+    .mobile-bottom-nav__item:focus-visible {
+        @apply outline-none ring-2 ring-brand-primary/40;
+    }
+
+    .mobile-bottom-nav__icon {
+        @apply flex items-center justify-center;
+        padding: 3px 14px;
+        border-radius: 9999px;
+        transition: background-color 0.18s ease;
+    }
+
+    .mobile-bottom-nav__label {
+        @apply block w-full truncate px-0.5 text-center;
+        letter-spacing: 0.01em;
+    }
+
+    /* Active = theme-coloured icon/label + a CONTAINED pill behind the icon only
+       (not a full-width rectangle, so it never bleeds into adjacent tabs). */
+    .mobile-bottom-nav__item--active {
+        color: var(--color-brand-primary);
+        background-color: transparent;
+    }
+
+    .mobile-bottom-nav__item--active .mobile-bottom-nav__icon {
+        color: var(--color-brand-primary);
+        background-color: color-mix(in srgb, var(--color-brand-primary) 14%, transparent);
+    }
+
+    .mobile-bottom-nav__spacer {
+        height: calc(env(safe-area-inset-bottom) + 82px);
+    }
+
+    /* ───────────────── App-style 5-tab bar (public + member portal) ─────────
+       Scoped to [data-app-bottom-nav] so it ONLY restyles the shared
+       app-bottom-nav partial — the admin bottom bar reuses the base
+       .mobile-bottom-nav preset above and is left untouched. Mirrors the NCDA
+       app's home shell: white, slight rounded top corners (~10px so the bar
+       reads flush/stuck to the screen edge), FLAT (no shadow), ~72px tall,
+       labels always shown (normal case), active = tenant theme primary,
+       inactive = muted gray, with a circular "You" avatar. */
+    .mobile-bottom-nav[data-app-bottom-nav] {
+        @apply rounded-t-[10px];
+        border-top: none;
+        background-color: #fff;
+        box-shadow: none;
+        padding-top: 0.5rem;
+        padding-bottom: calc(env(safe-area-inset-bottom) + 0.625rem);
+    }
+
+    .mobile-bottom-nav[data-app-bottom-nav] .mobile-bottom-nav__items {
+        @apply items-stretch gap-0.5 px-1;
+    }
+
+    .mobile-bottom-nav[data-app-bottom-nav] .mobile-bottom-nav__item {
+        @apply gap-1 rounded-2xl px-0.5 py-1.5 text-[11px] font-medium normal-case leading-tight;
+        letter-spacing: 0;
+        min-height: 60px;
+        /* Inactive = muted gray. Uses the registered token (safe fallback) so
+           the colour resolves on the member portal too, where the runtime
+           --color-text_muted custom property is not injected. */
+        color: var(--color-text-muted);
+    }
+
+    .mobile-bottom-nav[data-app-bottom-nav] .mobile-bottom-nav__label {
+        @apply flex w-full items-center justify-center px-0.5 text-center normal-case;
+        letter-spacing: 0;
+        line-height: 1.05;
+        min-height: 2.15em;
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        word-break: normal;
+    }
+
+    .mobile-bottom-nav[data-app-bottom-nav] .mobile-bottom-nav__svg {
+        @apply h-5 w-5;
+    }
+
+    /* Active middle tabs: primary-colored icon + label, no pill background
+       (the app keeps the bar flat; emphasis is colour + weight, not a chip).
+       Uses the Tailwind-registered --color-brand-primary token (which carries a
+       safe fallback) rather than the raw runtime --color-primary, so the bar is
+       never colourless on the member portal, whose layout does not inject the
+       runtime theme custom properties. */
+    .mobile-bottom-nav[data-app-bottom-nav] .mobile-bottom-nav__item--active {
+        color: var(--color-brand-primary);
+        background-color: transparent;
+        font-weight: 600;
+    }
+
+    /* "You" tab — circular avatar with a colored ring; thicker ring when active. */
+    .mobile-bottom-nav__avatar {
+        @apply relative flex items-center justify-center overflow-hidden rounded-full bg-white;
+        height: 26px;
+        width: 26px;
+        color: var(--color-text-muted);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+    }
+
+    .mobile-bottom-nav__avatar--active {
+        color: var(--color-brand-primary);
+        box-shadow: 0 0 0 2.5px var(--color-brand-primary);
+    }
+
+    .mobile-bottom-nav__avatar-img {
+        @apply h-full w-full object-cover;
+    }
+
+    .mobile-bottom-nav__avatar-icon {
+        @apply h-full w-full;
+    }
+
+    /* ------------------------------------------------------------------ *
+     * Responsive admin tables: stacked label/value cards below `md`.
+     *
+     * Opt a table in by adding the `admin-table--cards` class to the
+     * <table> element. Add `data-label="<Column header>"` to every <td>
+     * that should show its column label on mobile. Below 768px (the `md`
+     * breakpoint, matching the admin bottom nav) each <tr> becomes a
+     * bordered rounded card and each labelled <td> becomes a flex row:
+     * the column label on the left, the cell value on the right.
+     *
+     * Desktop (>=768px) is untouched — every rule lives inside the
+     * max-width media query, so the table renders byte-identically to a
+     * plain <table> at md and up.
+     *
+     * Cells WITHOUT a data-label (e.g. an expandable detail row's
+     * `<td colspan>`, or the empty-state row) are left to span the full
+     * card width with no label pseudo-element — add `data-fullwidth` to
+     * make that explicit / suppress the divider above it.
+     * ------------------------------------------------------------------ */
+    @media (max-width: 767.98px) {
+        .admin-table--cards {
+            display: block;
+            width: 100%;
+            border: 0;
+        }
+
+        /* Hide the header row visually but keep it for assistive tech. */
+        .admin-table--cards thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .admin-table--cards tbody {
+            display: block;
+            width: 100%;
+        }
+
+        /* Each row becomes a self-contained card. */
+        .admin-table--cards tbody tr {
+            display: block;
+            width: 100%;
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 0.5rem;
+            background-color: var(--color-surface-alt);
+            overflow: hidden;
+        }
+
+        .admin-table--cards tbody tr:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Neutralise the desktop `divide-y` borders between rows/cells. */
+        .admin-table--cards tbody.divide-y > tr,
+        .admin-table--cards tbody > tr {
+            border-top-width: 1px;
+        }
+
+        /* Each cell becomes a label/value flex row. */
+        .admin-table--cards tbody td {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            text-align: right;
+            border: 0;
+            border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+        }
+
+        .admin-table--cards tbody td:last-child {
+            border-bottom: 0;
+        }
+
+        /* The column label, sourced from the data-label attribute. */
+        .admin-table--cards tbody td[data-label]::before {
+            content: attr(data-label);
+            flex: 0 0 auto;
+            margin-right: auto;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-align: left;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+
+        /* Right-align the value content under each label. */
+        .admin-table--cards tbody td[data-label] {
+            text-align: right;
+        }
+
+        /* Full-width cells: actions, expandable detail rows, empty state.
+           No label, value fills the row, content flows left-to-right. */
+        .admin-table--cards tbody td[data-fullwidth],
+        .admin-table--cards tbody td[colspan] {
+            display: block;
+            text-align: left;
+        }
+
+        .admin-table--cards tbody td[data-fullwidth]::before,
+        .admin-table--cards tbody td[colspan]::before {
+            content: none;
+        }
+
+        /* Actions cell: make the action(s) easy to tap, full-width row.
+           The action cell is always marked with the bare `data-actions`
+           attribute (never data-label) — see the rollout recipe. */
+        .admin-table--cards tbody td[data-actions] {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            background-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+        }
+
+        .admin-table--cards tbody td[data-actions]::before {
+            content: none;
+        }
+
+        /* An empty-state row (single colspan cell) should not look like a
+           card with a stray border — let the empty-state component own it. */
+        .admin-table--cards tbody tr:has(> td[colspan]:only-child) {
+            border: 0;
+            background-color: transparent;
+        }
+
+        /* ── Admin page chrome (mobile) ──
+           Keep sub-tab strips, page headers and list toolbars inside the
+           viewport on phones so the page never gains a horizontal scroll.
+           Marker classes are added to the relevant containers per page. */
+        .admin-tabs {
+            width: 100%;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            gap: 1rem;
+        }
+        .admin-tabs::-webkit-scrollbar { display: none; }
+        .admin-tabs > * { flex: 0 0 auto; white-space: nowrap; }
+
+        /* `justify-content` needs !important: the Tailwind `justify-end`
+           utility sits in @layer utilities, which beats @layer components on
+           cascade-LAYER order regardless of selector specificity. An
+           !important here (lower layer) reverses that and wins, and it is
+           scoped to this max-width media query so desktop keeps justify-end.
+           Row 1 = Columns (left) + Import/Export (right) via space-between;
+           the search input drops to its own full-width row 2. Tight column-gap
+           so the row-1 pair fits on a ~390px phone (wraps gracefully below). */
+        .admin-toolbar {
+            flex-wrap: wrap;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between !important;
+            column-gap: 0.25rem;
+            row-gap: 0.5rem;
+        }
+        .admin-toolbar > input[type="search"] { flex: 1 1 100%; order: 2; }
+        .admin-toolbar > * {
+            min-width: 0;
+        }
+    }
+
+    /* ── Custom admin <select> (x-admin.select) ─────────────────────────
+       Appended block — NOT inside the max-width media query above, so it
+       applies at all breakpoints. The component (resources/views/components/
+       admin/select.blade.php) is progressive-enhancement: a real native
+       <select> renders and works with no JS; once Alpine boots it hides the
+       native control and shows a custom button + popup that opens directly
+       BELOW the trigger (fixing native popups that mis-center on mobile).
+       Most styling is inline Tailwind on the component; this helper only
+       guarantees the popup's scroll affordance and a safe [x-cloak] default
+       in case a layout has not defined one. */
+    .admin-select__panel {
+        max-height: 15rem;
+        overflow-y: auto;
+    }
+
+    /* ═══════════════ Mobile admin "house style" ═══════════════════════════
+       D5 iOS-grouped layout on a D6 warm-cream surface. The accent colour is
+       theme-driven (var(--color-primary)); demo colours never hardcoded.
+       The `.am-*` component classes are only ever rendered inside `md:hidden`
+       wrappers, so they need no media query. Only the page-surface tint is
+       media-scoped so desktop is untouched.
+       See memory: admin-mobile-redesign. */
+
+    /* Warm-cream page surface — opt-in via .admin-mobile-surface on layout <main>
+       when $isAdmin (desktop keeps bg-surface). */
+    @media (max-width: 767.98px) {
+        /* !important: the Tailwind `bg-surface` utility sits in @layer utilities,
+           which beats @layer components regardless of specificity. */
+        .admin-mobile-surface {
+            background-color: #FFF9F4 !important;
+            /* Backstop against horizontal overflow from any wide admin child
+               (raw tables, file inputs, long unbreakable strings). `clip` — NOT
+               `hidden` — because clip does not establish a scroll container, so
+               it leaves `position: sticky`/`fixed` chrome and popup dropdowns
+               unaffected while still cutting off any accidental x-overflow.
+               Per-offender fixes above remain the primary defence; this only
+               guards the residual cases. */
+            overflow-x: clip;
+        }
+
+        /* Grid-blowout reset: CSS grid items default to `min-width: auto`, so a
+           child with a large min-content size (a <select> with long option
+           text, an <input>, an unbreakable string) forces its track WIDER than
+           the viewport — the whole admin form then overflows horizontally
+           (previously only masked by the clip backstop above, which cut off the
+           right edge of fields/buttons). Letting grid items shrink to 0 is the
+           canonical fix: single-column mobile grids then size to the container
+           and `w-full` fields fit. Scoped to admin mobile so desktop multi-col
+           grids are untouched. */
+        .admin-mobile-surface .grid > * {
+            min-width: 0;
+        }
+    }
+
+    /* Big page title block */
+    .am-title {
+        @apply text-[28px] font-bold tracking-tight;
+        color: var(--color-text);
+    }
+    .am-eyebrow {
+        @apply text-[15px];
+        color: var(--color-brand-primary);
+    }
+
+    /* Segmented pill tab control */
+    .am-seg {
+        @apply flex gap-0 rounded-[11px] p-[3px];
+        background-color: #F3E9E1;
+    }
+    .am-seg__btn {
+        @apply flex-1 truncate rounded-lg px-1 py-1.5 text-center text-[12.5px] font-semibold transition;
+        color: var(--color-text-muted);
+        min-width: 0;
+    }
+    .am-seg__btn--active {
+        background-color: #fff;
+        color: var(--color-brand-primary);
+        box-shadow: 0 1px 3px rgba(80, 40, 10, 0.14);
+    }
+
+    /* Search pill */
+    .am-search {
+        @apply flex h-10 items-center gap-2.5 rounded-xl bg-white px-3.5;
+        box-shadow: 0 1px 2px rgba(80, 40, 10, 0.05);
+        color: var(--color-text-muted);
+    }
+    .am-search input {
+        @apply w-full border-0 bg-transparent p-0 text-[14px] focus:outline-none focus:ring-0;
+        color: var(--color-text);
+    }
+
+    /* Summary caption (counts) */
+    .am-caption {
+        @apply px-1 pb-1.5 text-[12px] font-semibold uppercase tracking-wide;
+        color: var(--color-text-muted);
+    }
+
+    /* Grouped inset list */
+    .am-list {
+        @apply overflow-hidden rounded-2xl bg-white;
+        box-shadow: 0 1px 3px rgba(80, 40, 10, 0.06);
+        opacity: 0;
+        transform: translateY(8px);
+        animation: am-rise 0.5s forwards;
+    }
+    @keyframes am-rise {
+        to { opacity: 1; transform: none; }
+    }
+
+    /* Row */
+    .am-row {
+        @apply flex items-center gap-3 py-2.5 pl-3.5 pr-3 transition-colors;
+    }
+    .am-row:active {
+        background-color: #FFF3EA;
+    }
+    .am-row__avatar {
+        @apply grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full text-[13px] font-bold text-white;
+    }
+    /* Logo variant: show a provider/brand logo uncropped on a white tile instead of a circle-cropped photo. */
+    .am-row__avatar--logo {
+        @apply rounded-lg bg-white p-1;
+        border: 1px solid #F0E7DE;
+    }
+    .am-row__body {
+        @apply -mb-2.5 flex min-w-0 flex-1 items-center gap-3 border-b pb-2.5;
+        border-color: #F0E7DE;
+    }
+    .am-row:last-child .am-row__body {
+        border-bottom: 0;
+    }
+    .am-row__title {
+        @apply truncate text-[15.5px] font-semibold;
+        color: var(--color-text);
+    }
+    .am-row__sub {
+        @apply truncate text-[12.5px];
+        color: var(--color-text-muted);
+    }
+    .am-chev {
+        @apply shrink-0 text-[13px];
+        color: var(--color-text-muted);
+        opacity: 0.6;
+    }
+
+    /* Status pill (dot + label) */
+    .am-status {
+        @apply flex shrink-0 items-center gap-1.5 text-[11px] font-semibold;
+    }
+    .am-status__dot {
+        @apply h-2 w-2 rounded-full;
+        background-color: currentColor;
+    }
+    .am-status--success { color: #059669; }
+    .am-status--warning { color: #D97706; }
+    .am-status--danger  { color: #E11D48; }
+    .am-status--info    { color: var(--color-brand-primary); }
+    .am-status--muted   { color: var(--color-text-muted); }
+
+    /* Floating action button */
+    .am-fab {
+        @apply fixed right-4 grid h-14 w-14 place-items-center rounded-full text-white transition-transform;
+        bottom: calc(env(safe-area-inset-bottom) + 84px);
+        background-color: var(--color-brand-primary);
+        box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--color-brand-primary) 70%, transparent);
+        z-index: 30;
+    }
+    .am-fab:active { transform: scale(0.94); }
+
+    /* Empty state inside a grouped list */
+    .am-empty {
+        @apply flex flex-col items-center justify-center gap-2 px-6 py-12 text-center;
+        color: var(--color-text-muted);
+    }
+
+    /* ── Universal section card (detail/overview key-value blocks) ──────────
+       Add the `am-card` class to an existing detail <section> (which has an
+       <h3> header + a <dl> of label/value <div>s). On mobile it becomes a clean
+       rounded house-style card with hairline rows; desktop keeps its own
+       border/padding utilities (these overrides are media-scoped). !important
+       beats the Tailwind border/padding utilities on the same element. */
+    @media (max-width: 767.98px) {
+        section.am-card,
+        .am-card {
+            border: 0 !important;
+            border-radius: 1rem !important;
+            background: #fff !important;
+            padding: 0 !important;
+            box-shadow: 0 1px 3px rgba(80, 40, 10, 0.07) !important;
+            overflow: hidden;
+        }
+        /* section header (the <h3> with icon + title) */
+        .am-card > h3,
+        .am-card > .flex > h3 {
+            padding: 11px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 0;
+        }
+        /* a header row that also holds a trailing link/badge */
+        .am-card > .flex:has(> h3) {
+            padding: 0 14px 0 0;
+            align-items: center;
+        }
+        .am-card > .flex:has(> h3) > h3 { padding-right: 0; }
+        /* the value list */
+        .am-card > dl,
+        .am-card dl {
+            margin: 0 !important;
+        }
+        .am-card dl > div {
+            padding: 10px 14px;
+            border-top: 1px solid var(--color-border);
+            margin: 0 !important;
+            font-size: 13.5px;
+        }
+        .am-card dl > div:first-child { border-top: 1px solid var(--color-border); }
+        .am-card > h3 + dl > div:first-child,
+        .am-card > .flex + dl > div:first-child { border-top: 1px solid var(--color-border); }
+        .am-card dl dt { font-size: 12.5px; color: var(--color-text-muted); }
+        .am-card dl dd { font-weight: 600; color: var(--color-text); }
+        .am-card > p { padding: 0 14px 12px; margin: 0; }
+    }
+
+    /* ── V6 detail hero: cover band + overlapping avatar + quick actions ──── */
+    .am-hero__cover {
+        height: 96px;
+        background: linear-gradient(120deg, var(--color-brand-primary), color-mix(in srgb, var(--color-brand-primary) 70%, black));
+    }
+    .am-hero__card {
+        @apply relative rounded-2xl bg-white px-4 pb-4 text-center;
+        margin-top: -40px;
+        padding-top: 56px;
+        box-shadow: 0 1px 3px rgba(80, 40, 10, 0.07);
+    }
+    .am-hero__avatar {
+        @apply absolute left-1/2 grid place-items-center rounded-full font-bold text-white;
+        top: -44px;
+        height: 88px;
+        width: 88px;
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 4px #fff;
+        font-size: 30px;
+        overflow: hidden;
+    }
+    .am-quick {
+        @apply flex flex-col items-center gap-1 text-[11px] font-semibold;
+        color: var(--color-text-muted);
+    }
+    .am-quick__btn {
+        @apply grid h-[42px] w-[42px] place-items-center rounded-[14px] bg-white text-[19px];
+        color: var(--color-brand-primary);
+        box-shadow: 0 1px 3px rgba(80, 40, 10, 0.1);
+    }
+    .am-quick__btn:active { transform: scale(0.94); }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(75 85 99) transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 2px;
+        height: 2px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: rgb(75 85 99);
+        border-radius: 9999px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(107 114 128);
+    }
+}

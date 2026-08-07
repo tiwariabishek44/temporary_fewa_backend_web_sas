@@ -1,0 +1,98 @@
+name: Tenant schema dump freshness
+
+# Fails the PR when database/migrations/tenant/** has changed but
+# database/schema/tenant-schema.sql hasn't been regenerated. Keeps
+# fresh-tenant provisioning fast (~2 s schema-load) AND in sync with the
+# canonical migration set, so we never deploy a dump that's behind HEAD.
+#
+# Local fix when this fails:
+#   php artisan tenants:dump-schema
+#   git add database/schema/tenant-schema.sql
+#   git commit -m "chore(schema): refresh tenant schema dump"
+
+on:
+  pull_request:
+    paths:
+      - 'database/migrations/tenant/**'
+      - 'database/schema/tenant-schema.sql'
+      - 'app/Console/Commands/DumpTenantSchema.php'
+      - 'app/Jobs/ProvisionTenantJob.php'
+  push:
+    branches:
+      - main
+      - production
+    paths:
+      - 'database/migrations/tenant/**'
+      - 'database/schema/tenant-schema.sql'
+
+jobs:
+  check-schema-dump:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: fewaoms_central_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          # Match production Dockerfile (php:8.4-fpm-alpine). Some
+          # transitive deps (symfony/* 8.x) require PHP 8.4.
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, redis, intl, gd, zip, bcmath
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: composer install --no-progress --prefer-dist --no-interaction
+
+      - name: Wait for MySQL
+        run: |
+          for i in {1..30}; do
+            if mysqladmin ping -h 127.0.0.1 -uroot -proot --silent; then
+              echo "MySQL ready"; break
+            fi
+            sleep 1
+          done
+
+      - name: Configure Laravel for test DB
+        run: |
+          cat > .env <<'EOF'
+          APP_ENV=testing
+          APP_KEY=
+          APP_DEBUG=true
+          APP_URL=http://localhost
+          DB_CONNECTION=mysql
+          DB_HOST=127.0.0.1
+          DB_PORT=3306
+          DB_DATABASE=fewaoms_central_test
+          DB_USERNAME=root
+          DB_PASSWORD=root
+          CACHE_STORE=array
+          QUEUE_CONNECTION=sync
+          SESSION_DRIVER=array
+          EOF
+          php artisan key:generate
+
+      - name: Verify schema dump is current
+        run: php artisan tenants:dump-schema --check
+
+      - name: Show diff if check failed
+        if: failure()
+        run: |
+          echo "::group::Regenerating to show what would change"
+          php artisan tenants:dump-schema || true
+          git --no-pager diff database/schema/tenant-schema.sql || true
+          echo "::endgroup::"
+          echo "::error::Tenant schema dump is stale. Run 'php artisan tenants:dump-schema' locally and commit database/schema/tenant-schema.sql"

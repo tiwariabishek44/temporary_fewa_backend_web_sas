@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+{{fonts_style}}
+  <!-- C4 back: minimalist — white, thin accent border, simple centered content -->
+
+  <!-- White background -->
+  <rect width="1012" height="638" fill="#FFFFFF"/>
+
+  <!-- Thin 2px accent border -->
+  <rect x="1" y="1" width="1010" height="636" fill="none" stroke="{{accent}}" stroke-width="2"/>
+
+  <!-- Top accent bar (subtle) -->
+  <rect x="2" y="2" width="1008" height="6" fill="{{accent}}"/>
+
+  <!-- Bottom accent bar (subtle) -->
+  <rect x="2" y="630" width="1008" height="6" fill="{{accent}}"/>
+
+  <!-- Logo centered -->
+  <image data-field="logo" x="432" y="80" width="148" height="148" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- Accent separator -->
+  <line x1="200" y1="244" x2="812" y2="244" stroke="{{accent}}" stroke-width="1.5"/>
+
+  <!-- Property text -->
+  <text x="506" y="296" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="18" fill="#222222" text-anchor="middle" font-weight="600">PROPERTY OF THE ORGANIZATION</text>
+
+  <text x="506" y="334" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="#666666" text-anchor="middle">This card must be returned if membership lapses or is cancelled.</text>
+
+  <!-- Second separator -->
+  <line x1="300" y1="360" x2="712" y2="360" stroke="{{accent}}" stroke-width="1" opacity="0.5"/>
+
+  <!-- Verification section — QR only. The printed verification URL that used
+       to sit here was removed (unreadable at card scale, stale on a domain change,
+       never typed). The QR moves up into the freed space and is squared up:
+       it was drawn into a 200x140 box, which letterboxed the square QR bitmap. -->
+  <text x="506" y="402" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="11" fill="#888888" text-anchor="middle" letter-spacing="2">SCAN TO VERIFY MEMBERSHIP</text>
+
+  <!-- QR code -->
+  <image data-field="qr" x="418" y="424" width="176" height="176" href="{{qr}}"/>
+  <rect x="418" y="424" width="176" height="176" fill="none" stroke="{{accent}}" stroke-width="1"/>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+
+        <!--
+          ============================ FAIL CLOSED ============================
+          These DB_* values point at a DELIBERATELY UNREACHABLE target. They are
+          NOT real test-database credentials — a test run that reaches this file
+          for its DB config will error immediately with a connection failure
+          instead of silently connecting to (and migrate:fresh-wiping) the
+          developer's REAL MySQL on 127.0.0.1:3306.
+
+          Every real run MUST supply its own DB_* pointing at a throwaway,
+          per-worktree MySQL 8 container. Because PHPUnit's <env> only sets a
+          variable when it is NOT already present in the process environment,
+          anything you export into the shell BEFORE phpunit wins over the values
+          here. Two supported ways:
+
+            1. scripts/testdb-up.sh <name>   # spins a container + writes .env.testdb
+               set -a; source .env.testdb; set +a
+               vendor/bin/phpunit
+
+            2. inline:
+               DB_HOST=127.0.0.1 DB_PORT=<port> DB_DATABASE=<t> \
+               DB_CENTRAL_DATABASE=<c> DB_USERNAME=root DB_PASSWORD=root \
+               vendor/bin/phpunit
+
+          NOTE: a plain `APP_ENV=testing vendor/bin/phpunit` will NOT pick up
+          DB_* from .env.testdb — these <env> entries shadow Laravel's dotenv
+          load. (The file is named .env.testdb, NOT .env.testing, on purpose:
+          Laravel would auto-load a .env.testing INSTEAD of .env under
+          APP_ENV=testing, dropping APP_KEY.) You must SOURCE .env.testdb
+          (option 1) or export inline. See tests/README-testing.md.
+          =====================================================================
+        -->
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="disabled.invalid"/>
+        <env name="DB_PORT" value="1"/>
+        <env name="DB_DATABASE" value="__set_db_via_env_testing_or_inline__"/>
+        <env name="DB_CENTRAL_DATABASE" value="__set_db_via_env_testing_or_inline__"/>
+        <env name="DB_USERNAME" value="__unset__"/>
+        <env name="DB_PASSWORD" value="__unset__"/>
+
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+    </php>
+</phpunit>

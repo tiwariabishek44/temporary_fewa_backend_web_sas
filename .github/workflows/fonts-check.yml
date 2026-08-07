@@ -1,0 +1,48 @@
+name: Fonts magic-byte check
+
+# T5-001 / T7-003: fails the PR when any file under web/resources/fonts/
+# is not a real TrueType / OpenType binary.
+#
+# Background: 3 .ttf files (NotoSans-Regular, NotoSans-SemiBold,
+# NotoSansDevanagari-SemiBold) were saved HTML pages (~293 KB each).
+# The cert + ID-card renderers only did file_exists() before base64
+# embedding, so every render shipped HTML inside @font-face and
+# wkhtmltopdf silently fell back to sans-serif (no Devanagari).
+#
+# This workflow does not consume any untrusted event payload — it only
+# runs a static shell script (scripts/check-fonts.sh) against committed
+# files in the checkout. No `${{ github.event.* }}` interpolation.
+#
+# Local fix when this fails:
+#   ./scripts/check-fonts.sh        # see which font(s) failed
+#   # replace with a real TTF (see notofonts.github.io / system noto)
+#   file resources/fonts/<name>.ttf # must say "TrueType Font data"
+
+on:
+  pull_request:
+    paths:
+      - 'resources/fonts/**'
+      - 'scripts/check-fonts.sh'
+      - 'app/Services/Certificates/Renderer.php'
+      - 'app/Services/IdCards/Renderer.php'
+      - '.github/workflows/fonts-check.yml'
+  push:
+    branches:
+      - main
+      - production
+    paths:
+      - 'resources/fonts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check-fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run font magic-byte guard
+        run: |
+          chmod +x scripts/check-fonts.sh
+          ./scripts/check-fonts.sh

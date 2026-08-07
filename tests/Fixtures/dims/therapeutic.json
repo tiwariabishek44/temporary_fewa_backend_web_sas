@@ -1,0 +1,6 @@
+[
+  { "id": 100, "name": "Antacids",        "system_id": 11 },
+  { "id": 101, "name": "Antacids",        "system_id": 21 },
+  { "id": 102, "name": "Loop diuretics",  "system_id": 21 },
+  { "id": 103, "name": "Beta blockers",   "system_id": 30 }
+]

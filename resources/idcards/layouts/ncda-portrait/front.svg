@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <!--
+       GEOMETRY NOTE (2026-07-23 calibration pass)
+       ──────────────────────────────────────────
+       Every x/y/width/font-size below was MEASURED off the physical card scan
+       (temp-assets/ncda-idcard-mocks/ncda_front.jpeg) after normalising it to this
+       canvas: CR80 portrait 53.98 x 85.60 mm on a 638 x 1012 px viewBox = 11.82 px/mm
+       on both axes. Type sizes were solved (not eyeballed) by rendering each string
+       at two probe sizes, measuring its INK bounding box and inverting the linear
+       width(size) relation against the scan's ink width for that line — see
+       tools/idcard-preview/. Ink-width targets (mm): motto 33.8, org EN 39.5,
+       org NE 39.8, branch 22.8, address 9.4, member name 17.9.
+
+       EXCEPTION (2026-07-23): the firm block is solved against the scan's ink
+       HEIGHT, not its width — see the note above that block for why width is the
+       wrong control there. Nothing on either face may overlap anything else; that
+       is enforced, not eyeballed, by `node tools/idcard-preview/collisions.mjs`,
+       which measures every text node's real ink box and fails on any contact.
+  -->
+  <defs>
+    <clipPath id="cardClip"><rect x="0" y="0" width="638" height="1012" rx="22"/></clipPath>
+
+    <!-- pale cyan card body: transparent centre -> faint navy wash toward the corners
+         (a very subtle vignette; the physical NCDA card body is a flat cyan). -->
+    <radialGradient id="paperTint" cx="0.5" cy="0.4" r="0.82">
+      <stop offset="0.55" stop-color="{{primary}}" stop-opacity="0"/>
+      <stop offset="1" stop-color="{{primary}}" stop-opacity="0.08"/>
+    </radialGradient>
+
+    <!-- security cross-hatch (thin diagonal lines, very low opacity, tokenised primary) -->
+    <pattern id="guilloche" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0,26 L26,0 M-6.5,6.5 L6.5,-6.5 M19.5,32.5 L32.5,19.5" fill="none" stroke="{{primary}}" stroke-width="0.7" opacity="0.045"/>
+      <path d="M0,0 L26,26 M-6.5,19.5 L6.5,32.5 M19.5,-6.5 L32.5,6.5" fill="none" stroke="{{primary}}" stroke-width="0.6" opacity="0.03"/>
+    </pattern>
+
+    <!-- ===== परिचय पत्र chip BAR ramp =====
+         The physical card runs a FULL-BLEED red band behind the परिचय पत्र chip: it
+         fades in from the left edge, is fully saturated across the middle, and fades
+         back out at the right edge. Reproduced as a horizontal ramp whose stop-COLOUR
+         is the tenant's accent token throughout (so it re-colours with the tenant) and
+         whose stop-OPACITY carries the fade. Ramp knees measured off the scan by
+         un-compositing the bar against the body cyan: alpha reaches 1.00 at 24.8% and
+         starts falling at 74.9%, with ~0.11 left at both card edges. -->
+    <linearGradient id="chipBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{{accent}}" stop-opacity="0.11"/>
+      <stop offset="0.25" stop-color="{{accent}}" stop-opacity="1"/>
+      <stop offset="0.75" stop-color="{{accent}}" stop-opacity="1"/>
+      <stop offset="1" stop-color="{{accent}}" stop-opacity="0.11"/>
+    </linearGradient>
+
+    <clipPath id="photoClip"><rect x="196" y="283" width="230" height="272" rx="3"/></clipPath>
+    <clipPath id="sealClip"><circle cx="440" cy="508" r="58"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+
+    <!-- ===== flat cyan body + faint security background (NO white overlay: the
+             secondary token IS the rendered body colour on this card) ===== -->
+    <rect width="638" height="1012" fill="{{secondary}}"/>
+    <rect width="638" height="1012" fill="url(#guilloche)"/>
+    <rect width="638" height="1012" fill="url(#paperTint)"/>
+
+    <!-- ===== centred emblem watermark (barely visible security ghost) ===== -->
+    <image x="169" y="372" width="300" height="300" opacity="0.045" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== straight two-tone edge bar (TOP): solid RED block on the left, a small
+             gap where the cyan body shows through, then a solid NAVY block flush to
+             the right edge. Same split as the back; clipped to the card's rounded
+             corners by cardClip. ===== -->
+    <rect x="0" y="0" width="98" height="60" fill="{{accent}}"/>
+    <rect x="108" y="0" width="530" height="60" fill="{{primary}}"/>
+
+    <!-- ===== motto (sits just BELOW the top bar, navy, centred on the scan's own
+             optical centre x=332, which is offset right of the card centre) ===== -->
+    <text x="332" y="82" font-family="Noto Serif Devanagari, serif" font-size="20.4" font-weight="bold" fill="{{primary}}" text-anchor="middle">औषधीको सदुपयोग गरौं, प्रतिकूल असर हुनबाट बचाऔं।</text>
+
+    <!-- ===== NCDA caduceus emblem (top-left, red mark straight on the cyan body).
+             Box matches the scan's mark bbox (52 x 82 px at 50,84). ===== -->
+    <image x="50" y="84" width="54" height="84" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+
+    <!-- ===== bilingual organisation header =====
+         English org name = NAVY (primary), Nepali org name = RED (accent) — matches
+         the printed card, in a SERIF face to match its traditional print type.
+         The block is centred on x=350 (NOT the card centre): the emblem occupies the
+         left margin, so the card's own header optical centre sits right of 319.
+         font-size resolved server-side by App\Services\IdCards\TextFitter from the
+         text_fit boxes in config/id-cards.php presets.ncda-portrait.text_fit, so a
+         long org name shrinks to fit instead of running off the card.
+
+         HEADER STACK (2026-07-23). Every y below is the result of a packing
+         problem, not a transcription of the scan, so do not "restore" one of them
+         in isolation — they only work as a set.
+
+         The card's own display face is ~37% more condensed than Noto Serif
+         Devanagari: it sets the Devanagari org name (org_name_ne) 467 px wide and only 32 px tall, where
+         Noto needs 42 px of height to reach 450 px of width. So this line cannot
+         have the card's width AND the card's position at once, and at its
+         width-solved size it collided with BOTH neighbours — 29 px of shared ink
+         with the English name's descenders, and straight through the navy rule.
+
+         The room is bought vertically instead. Everything between the motto's ink
+         (ends y=88, owner-approved, NOT moved) and the chip bar (starts y=228) is
+         one fixed 139 px budget, and it holds: English name 24 px + rule 4 px +
+         Devanagari 42 px + branch 26 px + address 22 px = 118 px of ink, leaving
+         21 px for six gaps. Spent as 3 / 5 / 5 / 2 / 2 / 3 (motto->EN, EN->rule,
+         rule->NE, NE->branch, branch->address, address->chip bar), which is what
+         puts the lines where they are:
+             English  121.5 -> 109.5   rule 131.5 -> 123
+             Nepali   166   -> 172     branch 192 -> 198   address 216 -> 220
+         Both rule clearances are 5 px, which is exactly the gate's minimum.
+
+         That budget is also the CEILING on org_name_ne: 45 px is the largest
+         size that fits (46 would leave 3 px at the motto and 1 px at the chip bar,
+         47 needs 2 and 2). See the text_fit note in config/id-cards.php.
+
+         The header's other bound is HORIZONTAL and lives in that same config note:
+         this block is centred on x=350 while the emblem below ends at x=104, so
+         text_fit.max_width is 484 (not the card width) to keep any tenant's org
+         name off the mark. The emblem is a reserved zone in the collision gate too.
+
+         Verified by `node tools/idcard-preview/collisions.mjs`, which measures the
+         real ink box of every text node and fails on contact with another node, a
+         reserved zone, or a drawn rule. -->
+    <!-- English org name (moved up 12 from the scan's own baseline to open the
+         stack; the emblem to its left is unchanged and still brackets the block) -->
+    <text x="350" y="109.5" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="{{org_name_size}}" letter-spacing="0.3" fill="{{primary}}" text-anchor="middle">{{org_name}}</text>
+    <!-- navy hairline the card rules between the two org names -->
+    <line x1="115" y1="123" x2="514" y2="123" stroke="{{primary}}" stroke-width="4"/>
+    <!-- org.name_ne is a free-text tenant setting, so — unlike the motto, branch,
+         address and chip legend, which are fixed Devanagari literals — it can hold
+         Latin. Same stack as the member/firm names for the same reason. -->
+    <text x="350" y="172" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="{{org_name_ne_size}}" fill="{{accent}}" text-anchor="middle">{{org_name_ne}}</text>
+    <text x="317" y="198" font-family="Noto Serif Devanagari, serif" font-size="23.8" font-weight="bold" fill="{{primary}}" text-anchor="middle">काठमाडौँ जिल्ला शाखा - २०७६</text>
+    <text x="317" y="220" font-family="Noto Serif Devanagari, serif" font-size="18.9" fill="{{primary}}" text-anchor="middle">खुसिबु, काठमाडौं</text>
+
+    <!-- ===== परिचय पत्र chip: full-bleed red bar (transparent at both card edges)
+             with the white, red-outlined chip centred on top ===== -->
+    <rect x="0" y="228" width="638" height="50" fill="url(#chipBar)"/>
+    <rect x="215" y="232" width="208" height="42" rx="8" fill="#FCFEFF" stroke="{{accent}}" stroke-width="2.4"/>
+    <text x="319" y="266" font-family="Noto Serif Devanagari, serif" font-weight="bold" font-size="39" fill="{{accent}}" text-anchor="middle" letter-spacing="1">परिचय पत्र</text>
+
+    <!-- ===== member photo (framed portrait) — its top edge sits 6px (~0.5 mm) below
+             the chip bar on the physical card, not the 4 mm of dead cyan the first
+             reproduction left there. ===== -->
+    <rect x="196" y="283" width="230" height="272" rx="3" fill="#FCFEFF"/>
+    <image x="196" y="283" width="230" height="272" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice" xlink:href="{{photo}}"/>
+    <rect x="196" y="283" width="230" height="272" rx="3" fill="none" stroke="{{primary}}" stroke-width="2.2" opacity="0.85"/>
+
+    <!-- ===== association seal / rubber stamp over the photo's lower-right ===== -->
+    <circle cx="440" cy="508" r="58" fill="#FCFEFF" opacity="0.4"/>
+    <image x="382" y="450" width="116" height="116" clip-path="url(#sealClip)" opacity="0.62" preserveAspectRatio="xMidYMid meet" xlink:href="{{logo}}"/>
+    <circle cx="440" cy="508" r="58" fill="none" stroke="{{primary}}" stroke-width="1.6" opacity="0.75"/>
+    <circle cx="440" cy="508" r="48" fill="none" stroke="{{primary}}" stroke-width="1" opacity="0.6"/>
+
+    <!-- ===== president signature scribble over the photo's lower-left =====
+         Reuses the president_signature token (same mechanic institutional-portrait-v2 uses),
+         so a card that has no signature renders blank. -->
+    <image x="118" y="466" width="134" height="78" preserveAspectRatio="xMidYMid meet" xlink:href="{{president_signature}}"/>
+
+    <!-- ===== member name (centred, no label, and NO capsule behind it — the physical
+             card sets it as plain navy type straight on the card body) =====
+         The stack names 'Noto Serif' FIRST even though this line is normally
+         Devanagari. NotoSerifDevanagari-{Regular,Bold}.ttf carry no A-Z/a-z at all
+         (their cmap is 20-3f, 5b-5f, 7b-7e, 0900-097f and friends — digits and
+         punctuation, no Latin letters), so a member whose name is written in Latin
+         was handed to whatever came NEXT in the stack — the bare generic `serif`,
+         i.e. fontconfig's pick rather than ours. Measured in the app image: with
+         `Noto Serif Devanagari, DejaVu Serif` that Latin run comes out 605 px wide
+         (DejaVu) against 544 px for Noto Serif, so the next family really does take
+         it. Today `fc-match serif` happens to return Noto Serif — but only because
+         this branch installs NotoSerif-Regular.ttf; on any image without it the
+         same stack silently prints DejaVu Serif. Naming the face removes the
+         dependency on that alias (the Dockerfile guard removes the other half).
+         It is free for Nepali: Noto Serif has no Devanagari coverage, so Devanagari
+         runs still fall through to Noto Serif Devanagari — verified byte-identical
+         through real librsvg. -->
+    <text x="319" y="600" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="37.7" fill="{{primary}}" text-anchor="middle">{{name}}</text>
+
+    <!-- ===== firm block (firm name + firm address, two stacked LEFT-aligned lines,
+             hidden together when both blank) =====
+         BOTH lines are RED (the accent token) and bold on the physical card — the address is
+         NOT navy. Flat leaf markup only (two text nodes) so
+         Renderer::stripBlankFieldGroups() drops the whole block cleanly when the tenant
+         has no firm on file.
+
+         SIZED BY INK HEIGHT, NOT INK WIDTH (2026-07-23). Every other line on this
+         card was solved by matching its rendered ink WIDTH to the scan's. For a
+         two-line block set tight under the member name that is the wrong control:
+         width says nothing about how far a Devanagari line's matras reach above its
+         headline or its ु/comma below the baseline, and it was those extremes — not
+         the letterforms — that had this block touching its neighbours (1 px of clear
+         card above the address and 1 px below it). Both sizes are now solved against
+         the scan's INK BOX HEIGHT, measured the same way on both images (soft red
+         coverage un-composited off the body cyan, ink = coverage >= 0.35, same window):
+           firm name    scan 622..657 = 36 px   vs 34.8 px type = 37 px  ->  33.9
+           firm address scan 662..688 = 27 px   vs 26.0 px type = 31 px  ->  22.6
+         The name was already within ~3% — the real oversize was the ADDRESS, 13% too
+         tall. Baselines drop 3 px / 2 px so each ink box lands where the scan's does.
+         Both lines stay accent-coloured and bold: that is what the card prints.
+         Both stacks lead with 'Noto Serif' for the same reason the member-name line
+         does: a firm registered under a Latin name has no glyphs in the Devanagari
+         serif and would otherwise drop to the container's generic serif. -->
+    <g data-field="firm_name,firm_address">
+      <text x="58" y="651" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="33.9" fill="{{accent}}" text-anchor="start">{{firm_name}}</text>
+      <text x="59" y="682" font-family="Noto Serif, Noto Serif Devanagari, serif" font-weight="bold" font-size="22.6" fill="{{accent}}" text-anchor="start">{{firm_address}}</text>
+    </g>
+
+    <!-- ===== six configurable member-info rows =====
+         GENERIC field_slot_N / field_slot_N_label tokens (N=1..6), identical mechanic
+         to institutional-portrait-v2: App\Services\IdCards\IssueService::applyFieldSlotMap()
+         aliases each labelled slot-map entry onto one of these six positional pairs, so a
+         tenant's superadmin field-picker choices render with THEIR OWN label. Each row is a
+         flat hide-if-blank group of leaf text nodes only (NEVER a nested group — see
+         Renderer::stripBlankFieldGroups / LayoutSvgContractTest), so a blank row is dropped
+         whole (label + colon + value) and the survivors are re-spaced evenly.
+         Row pitch is 45 px (3.81 mm), measured off the scan's six shirorekha rows;
+         label / colon / value columns start at x = 56 / 297 / 309, also measured.
+         NB: this comment deliberately spells out no group-open markup — substitute() and
+         stripBlankFieldGroups() both scan comments, so a stray opener here would be
+         mis-matched against the first real closing tag below and delete row one.
+         Row type is 30.2 px: the scan-solved 30.5 taken down by exactly 1% at the
+         owner's instruction. Pitch, columns, colour, weight and the label dots are
+         deliberately unchanged — only the glyph size moves. -->
+    <g font-family="Noto Serif, Noto Serif Devanagari, serif" font-size="30.2">
+      <g data-field="field_slot_1">
+        <text x="56" y="718" font-weight="bold" fill="{{primary}}">{{field_slot_1_label}}</text>
+        <text x="297" y="718" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="718" font-weight="600" fill="#16283F">{{field_slot_1}}</text>
+      </g>
+      <g data-field="field_slot_2">
+        <text x="56" y="763" font-weight="bold" fill="{{primary}}">{{field_slot_2_label}}</text>
+        <text x="297" y="763" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="763" font-weight="600" fill="#16283F">{{field_slot_2}}</text>
+      </g>
+      <g data-field="field_slot_3">
+        <text x="56" y="808" font-weight="bold" fill="{{primary}}">{{field_slot_3_label}}</text>
+        <text x="297" y="808" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="808" font-weight="600" fill="#16283F">{{field_slot_3}}</text>
+      </g>
+      <g data-field="field_slot_4">
+        <text x="56" y="853" font-weight="bold" fill="{{primary}}">{{field_slot_4_label}}</text>
+        <text x="297" y="853" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="853" font-weight="600" fill="#16283F">{{field_slot_4}}</text>
+      </g>
+      <g data-field="field_slot_5">
+        <text x="56" y="898" font-weight="bold" fill="{{primary}}">{{field_slot_5_label}}</text>
+        <text x="297" y="898" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="898" font-weight="600" fill="#16283F">{{field_slot_5}}</text>
+      </g>
+      <g data-field="field_slot_6">
+        <text x="56" y="943" font-weight="bold" fill="{{primary}}">{{field_slot_6_label}}</text>
+        <text x="297" y="943" font-weight="bold" fill="{{primary}}">:</text>
+        <text x="309" y="943" font-weight="600" fill="#16283F">{{field_slot_6}}</text>
+      </g>
+    </g>
+
+    <!-- ===== straight two-tone edge bar (BOTTOM): same split as the top ===== -->
+    <rect x="0" y="952" width="98" height="60" fill="{{accent}}"/>
+    <rect x="108" y="952" width="530" height="60" fill="{{primary}}"/>
+
+  </g>
+</svg>

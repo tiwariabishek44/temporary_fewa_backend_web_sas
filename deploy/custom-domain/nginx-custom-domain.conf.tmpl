@@ -1,0 +1,95 @@
+# =============================================================================
+# Host nginx vhost TEMPLATE for a tenant CUSTOM domain.
+#
+# Rendered by deploy/custom-domain/provision-tls.sh, which replaces the literal
+# token __DOMAIN__ with the real hostname and writes the result to
+#   /etc/nginx/sites-available/custom-<domain>.conf
+# then symlinks it into /etc/nginx/sites-enabled/.
+#
+# This sits on the SAME host as the wildcard fewaoms.com vhost
+# (/etc/nginx/sites-available/fewaoms.conf) and proxies to the very same docker
+# app at 127.0.0.1:8094. The container's own nginx (docker/nginx/site.conf)
+# handles /tenancy/assets, /build, /storage, /files, /livewire and the PHP
+# front controller — so this host vhost only has to terminate TLS for the
+# custom hostname and forward the request with the original Host header intact
+# (tenancy resolves the tenant from Host).
+#
+# ROOT: this file is written under /etc/nginx (root-owned). provision-tls.sh
+# does that via the operator-enabled path; see docs/50-ops/custom-domains.md.
+# =============================================================================
+
+# ---- HTTP :80 — ACME HTTP-01 challenge + redirect everything else to HTTPS ---
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__;
+
+    # acme.sh --webroot writes challenge files under /var/www/html/.well-known/
+    # acme-challenge/. Serve them over plain HTTP so Let's Encrypt can validate.
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/html;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    # Everything else: force HTTPS.
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ---- HTTPS :443 — terminate TLS, reverse-proxy to the docker app -------------
+server {
+    # HTTP/2 via the `listen ... http2` parameter form (nginx < 1.25.1). The
+    # standalone `http2 on;` directive only exists in nginx >= 1.25.1; this host
+    # runs nginx 1.24.0, which rejects it ("unknown directive http2"). This form
+    # matches the live custom-domain vhosts and is what 1.24 supports.
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name __DOMAIN__;
+
+    # Per-domain certificate, installed by acme.sh --install-cert in
+    # provision-tls.sh. Paths are fixed by the script.
+    ssl_certificate     /etc/ssl/custom-domains/__DOMAIN__/fullchain.pem;
+    ssl_certificate_key /etc/ssl/custom-domains/__DOMAIN__/privkey.pem;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    server_tokens off;
+    client_max_body_size 100M;
+
+    # Security headers — parity with fewaoms.conf.
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Keep serving ACME challenges over HTTPS too (renewals after cutover).
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/html;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8094;
+
+        # Preserve the original Host so Laravel/tenancy resolves the right tenant
+        # from the custom hostname.
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host  $host;
+
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+
+        proxy_connect_timeout 60s;
+        proxy_send_timeout    300s;
+        proxy_read_timeout    300s;
+    }
+}

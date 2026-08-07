@@ -1,0 +1,67 @@
+/*
+ * Trix dark-theme polish for the superadmin Legal tab.
+ *
+ * WHY THIS IS AN EXTERNAL FILE (not an inline <style> in the @assets block):
+ * Livewire does NOT carry inline <style> text across an AJAX component morph —
+ * only <link>/<script> tags inject on the wire:click="switchTab('legal')"
+ * tab-switch path. An inline <style> only appears on a full page load
+ * (?tab=legal deep link), so on the path users actually take the entire
+ * dark-theme block (icon invert, editor bg/text colors, etc.) went missing and
+ * Trix's BLACK SVG icons showed on the dark bar. Loading these rules via a
+ * <link> (the same mechanism trix.css uses, which is proven to inject on the
+ * AJAX path) keeps the icons white on every entry path. See root-cause notes.
+ *
+ * Every rule is scoped under .legal-trix-scope so it never leaks to other pages.
+ */
+
+/* Editing surface: light text on the dark gray-800 surface. */
+.legal-trix-scope trix-editor {
+    min-height: 16rem;
+    background-color: #1f2937; /* gray-800 */
+    color: #e5e7eb;            /* gray-200 */
+    border: 1px solid #374151; /* gray-700 */
+    border-radius: 0.5rem;
+}
+.legal-trix-scope trix-editor:empty:not(:focus)::before { color: #9ca3af; } /* gray-400 placeholder */
+.legal-trix-scope trix-editor a { color: #93c5fd; } /* blue-300 links */
+
+/* Toolbar chrome on the dark surface. */
+.legal-trix-scope trix-toolbar .trix-button-group {
+    background-color: #111827;  /* gray-900 */
+    border-color: #374151;      /* gray-700 */
+}
+.legal-trix-scope trix-toolbar .trix-button {
+    color: #e5e7eb;             /* gray-200 (text buttons: H1, code wrappers) */
+    border-bottom-color: #374151;
+}
+.legal-trix-scope trix-toolbar .trix-button:not(:first-child) { border-left-color: #374151; }
+.legal-trix-scope trix-toolbar .trix-button:not(:disabled):hover {
+    background-color: #374151;  /* gray-700 hover */
+}
+
+/* Icon glyphs are BLACK SVG background-images — invert to white so
+   they're visible on the dark toolbar. Bump base opacity for
+   crisp contrast; keep hover full-strength. */
+.legal-trix-scope trix-toolbar .trix-button--icon::before {
+    filter: invert(1);
+    opacity: 0.85;
+}
+.legal-trix-scope trix-toolbar .trix-button--icon:not(:disabled):hover::before {
+    opacity: 1;
+}
+/* Active state keeps Trix's light-blue button background — so the
+   icon must stay DARK (no invert) for contrast against it. */
+.legal-trix-scope trix-toolbar .trix-button.trix-active {
+    background: #93c5fd;        /* blue-300 */
+    color: #0b1220;
+}
+.legal-trix-scope trix-toolbar .trix-button--icon.trix-active::before {
+    filter: none;
+    opacity: 1;
+}
+/* Disabled: dim but still legible (light, faded). */
+.legal-trix-scope trix-toolbar .trix-button:disabled { color: rgba(229, 231, 235, 0.3); }
+.legal-trix-scope trix-toolbar .trix-button--icon:disabled::before {
+    filter: invert(1);
+    opacity: 0.3;
+}

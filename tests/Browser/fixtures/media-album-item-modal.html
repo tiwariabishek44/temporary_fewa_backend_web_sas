@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>media album "Add media" modal — scroll harness</title>
+    <link rel="stylesheet" href="__APP_CSS__">
+</head>
+<body>
+<!--
+    Static harness for tests/Browser/media-album-item-modal-scroll.cjs.
+
+    The modal markup below is the VERBATIM Blade output of the
+    `@if ($showItemModal) … @endif` block of
+    resources/views/livewire/admin/media/album-form.blade.php, rendered in
+    create-mode ($isEditingItem = false, $itemUploads = []) through the real
+    BladeCompiler — not a hand-retyped approximation. A booted tenant is not
+    available locally (stale tenant DBs), so this reproduces the modal's exact
+    DOM + the real Vite-built Tailwind stylesheet instead.
+
+    ?images=<n>  renders n preview tiles (the Task-16 multi-select grid, whose
+                 markup is likewise copied verbatim from the same Blade block).
+    ?variant=before  reverts the panel/header/body/footer class lists to their
+                 pre-fix values, so the test can prove the bug exists before
+                 asserting the fix removes it (negative control).
+-->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" role="dialog" aria-modal="true" aria-labelledby="album-item-modal-title" @keydown.escape.window="$wire.set('showItemModal', false)">
+
+    <div class="flex max-h-[90vh] w-full max-w-2xl flex-col border border-border bg-white shadow-lg" data-media-item-modal-panel x-data x-trap.noscroll="true">
+        <div class="flex shrink-0 items-start justify-between gap-4 border-b border-border px-6 py-4" data-media-item-modal-header>
+            <div>
+                <h3 id="album-item-modal-title" class="font-display text-xl font-semibold text-text">
+                    Add media item
+                </h3>
+                <p class="text-sm text-text-muted">Upload square imagery (1:1) with bilingual captions.</p>
+            </div>
+            <button type="button" wire:click="$set('showItemModal', false)" class="text-text-muted hover:text-text">×</button>
+        </div>
+
+        <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-6" data-media-item-modal-body>
+            <div>
+                <label class="text-xs font-semibold uppercase tracking-wide text-text-muted">Title (English)</label>
+                <input type="text" wire:model.defer="itemForm.title_en" class="w-full border border-border px-3 py-2 text-sm focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+            </div>
+            <div>
+                <label class="text-xs font-semibold uppercase tracking-wide text-text-muted">Title (Nepali)</label>
+                <input type="text" wire:model.defer="itemForm.title_ne" class="w-full border border-border px-3 py-2 text-sm focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+            </div>
+            <div>
+                <label class="text-xs font-semibold uppercase tracking-wide text-text-muted">Caption (English)</label>
+                <textarea wire:model.defer="itemForm.caption_en" rows="3" class="w-full border border-border px-3 py-2 text-sm focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40"></textarea>
+            </div>
+            <div>
+                <label class="text-xs font-semibold uppercase tracking-wide text-text-muted">Caption (Nepali)</label>
+                <textarea wire:model.defer="itemForm.caption_ne" rows="3" class="w-full border border-border px-3 py-2 text-sm focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40"></textarea>
+            </div>
+            <div class="flex items-center gap-3">
+                <input type="checkbox" wire:model.defer="itemForm.is_active" id="itemIsActive" class="h-4 w-4 border-border text-brand-primary focus:ring-brand-primary/40">
+                <label for="itemIsActive" class="text-sm text-text">Active</label>
+            </div>
+            <div data-media-item-modal-upload-block>
+                <label class="text-xs font-semibold uppercase tracking-wide text-text-muted">
+                    Image files
+                    <span class="text-status-danger">*</span>
+                </label>
+
+                <p class="mt-1 text-xs text-text-muted">Select one or more images. The title and caption above apply to every image you add.</p>
+                <input
+                    type="file"
+                    wire:model="itemUploads"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
+                    class="mt-2 block w-full border border-border px-3 py-2 text-sm text-text file:mr-3 file:border file:border-border file:bg-surface file:px-3 file:py-1 file:text-sm file:font-semibold file:uppercase file:tracking-wide file:text-text-muted focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/40"
+                >
+                <div wire:loading wire:target="itemUploads" class="mt-2 text-xs text-text-muted">Uploading…</div>
+            </div>
+        </div>
+
+        <div class="flex shrink-0 items-center justify-end gap-3 border-t border-border px-6 py-4" data-media-item-modal-actions>
+            <button type="button" wire:click="$set('showItemModal', false)" class="btn-ghost text-sm">Cancel</button>
+            <button type="button" wire:click="saveItem" class="btn-primary text-sm" wire:loading.attr="disabled" wire:loading.class="opacity-75 cursor-wait" data-media-item-modal-submit>Add media</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const params = new URLSearchParams(location.search);
+    const count = Math.max(0, parseInt(params.get('images') || '12', 10));
+
+    // Class lists as they were BEFORE the fix (album-form.blade.php @ c49910dd).
+    // The panel had no height cap and no scroll container, so the body simply
+    // grew and pushed the action row past the bottom of the viewport.
+    const BEFORE = {
+        '[data-media-item-modal-panel]': 'w-full max-w-2xl border border-border bg-white p-6 shadow-lg',
+        '[data-media-item-modal-header]': 'flex items-start justify-between',
+        '[data-media-item-modal-body]': 'mt-6 space-y-4',
+        '[data-media-item-modal-actions]': 'mt-6 flex items-center justify-end gap-3',
+    };
+
+    if (params.get('variant') === 'before') {
+        for (const [selector, className] of Object.entries(BEFORE)) {
+            document.querySelector(selector).className = className;
+        }
+        document.documentElement.setAttribute('data-variant', 'before');
+    } else {
+        document.documentElement.setAttribute('data-variant', 'after');
+    }
+
+    // A 1x1 inline SVG is enough: the tile's height comes from `aspect-square
+    // w-full`, not from the image's intrinsic size. Keeps the fixture
+    // self-contained (no network, no binary asset in the repo).
+    const SRC = 'data:image/svg+xml;utf8,'
+        + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="#c7d2fe"/></svg>');
+
+    if (count > 0) {
+        // Grid + tile markup copied verbatim from the `@if (! empty($itemUploads))`
+        // branch of album-form.blade.php.
+        const tiles = Array.from({ length: count }, () => `
+            <div class="relative border border-border bg-surface">
+                <img src="${SRC}" alt="Selected preview" class="aspect-square w-full object-cover">
+                <button type="button" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center bg-black/60 text-xs leading-none text-white hover:bg-black/80" aria-label="Remove selected image">×</button>
+            </div>`).join('');
+
+        document.querySelector('[data-media-item-modal-upload-block]').insertAdjacentHTML(
+            'beforeend',
+            `<div class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4" data-media-item-modal-previews>${tiles}</div>
+             <p class="mt-2 text-xs text-text-muted">${count} images selected</p>`,
+        );
+    }
+
+    document.documentElement.setAttribute('data-fixture-ready', '1');
+</script>
+</body>
+</html>

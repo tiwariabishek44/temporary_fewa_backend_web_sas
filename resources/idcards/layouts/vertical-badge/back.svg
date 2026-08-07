@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 1012" width="638" height="1012">
+{{fonts_style}}
+  <!-- C2 back: vertical-badge back — white + primary accent -->
+
+  <!-- Background -->
+  <rect width="638" height="1012" fill="#FFFFFF"/>
+
+  <!-- Top primary band -->
+  <rect x="0" y="0" width="638" height="200" fill="{{primary}}"/>
+
+  <!-- Bottom primary band -->
+  <rect x="0" y="880" width="638" height="132" fill="{{primary}}"/>
+
+  <!-- Logo in top band -->
+  <image data-field="logo" x="259" y="40" width="120" height="120" preserveAspectRatio="xMidYMid meet" href="{{logo}}"/>
+
+  <!-- Card back label -->
+  <text x="319" y="270" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="18" fill="{{primary}}" text-anchor="middle" font-weight="700" letter-spacing="2">MEMBERSHIP VERIFICATION</text>
+
+  <!-- Rule -->
+  <line x1="100" y1="292" x2="538" y2="292" stroke="{{primary}}" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Instruction text block -->
+  <text x="319" y="350" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="16" fill="#444444" text-anchor="middle">This card identifies the bearer as a registered</text>
+  <text x="319" y="378" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="16" fill="#444444" text-anchor="middle">member of the organization. If found,</text>
+  <text x="319" y="406" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="16" fill="#444444" text-anchor="middle">please return to the issuing office.</text>
+
+  <!-- QR code — the ONLY verification affordance. The printed verification URL
+       that used to sit below it was removed (unreadable at card scale, stale on a
+       domain change, never typed). The QR grows 200 → 240 and the whole QR +
+       caption block is re-centred in the white zone between the instruction text
+       and the bottom band, so removing the URL leaves no hole. -->
+  <image data-field="qr" x="199" y="508" width="240" height="240" href="{{qr}}"/>
+  <rect x="199" y="508" width="240" height="240" fill="none" stroke="{{primary}}" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Scan caption -->
+  <text x="319" y="790" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="15" fill="#888888" text-anchor="middle" letter-spacing="1">SCAN TO VERIFY MEMBERSHIP</text>
+
+  <!-- Property notice in bottom band -->
+  <text x="319" y="930" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="15" fill="{{secondary}}" text-anchor="middle" font-weight="600">PROPERTY OF THE ORGANIZATION</text>
+  <text x="319" y="960" font-family="Noto Sans, Noto Sans Devanagari, sans-serif" font-size="14" fill="{{secondary}}" text-anchor="middle" opacity="0.8">Unauthorized use is prohibited.</text>
+</svg>
